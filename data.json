@@ -119,7 +119,7 @@
  "posts": [
   {
    "id": "moowr-simple-guide-c3",
-   "date": "2026-11-01",
+   "date": "2026-11-02",
    "cat": "CBIC",
    "title": "MOOWR in simple words: pay customs duty later, not at the port",
    "excerpt": "A plain explanation of the scheme, with an example, for anyone who imports and manufactures in India.",
@@ -128,7 +128,7 @@
   },
   {
    "id": "emi-scheme-simple-guide",
-   "date": "2026-11-09",
+   "date": "2026-11-06",
    "cat": "CBIC",
    "title": "EMI scheme in simple words: pay customs duty once a month",
    "excerpt": "How the Eligible Manufacturer Importer facility lets approved manufacturers pay import duty monthly instead of at every clearance.",
@@ -136,7 +136,7 @@
   },
   {
    "id": "epcg-scheme-simple-guide",
-   "date": "2026-11-11",
+   "date": "2026-11-12",
    "cat": "DGFT",
    "title": "EPCG scheme in simple words: import machinery without customs duty",
    "excerpt": "What the Export Promotion Capital Goods scheme is, how the export obligation works, and what happens at the end.",
@@ -152,7 +152,7 @@
   },
   {
    "id": "rodtep-simple-guide",
-   "date": "2026-11-15",
+   "date": "2026-11-16",
    "cat": "DGFT",
    "title": "RoDTEP in simple words: getting back the hidden taxes on exports",
    "excerpt": "What the Remission of Duties and Taxes on Exported Products scheme refunds, how the refund is given, and how it is claimed.",
@@ -176,7 +176,7 @@
   },
   {
    "id": "duty-drawback-simple-guide",
-   "date": "2026-11-07",
+   "date": "2026-11-05",
    "cat": "CBIC",
    "title": "Duty drawback in simple words: getting customs duty back on exported goods",
    "excerpt": "How exporters recover customs duty paid on imported inputs, and the difference between the two types of rate.",
@@ -184,7 +184,7 @@
   },
   {
    "id": "bis-qco-simple-guide",
-   "date": "2026-11-05",
+   "date": "2026-11-04",
    "cat": "BIS",
    "title": "BIS and QCO in simple words: what importers must check before ordering",
    "excerpt": "What a Quality Control Order is, how BIS certification works for imported goods, and why the check comes before the purchase order.",
@@ -192,7 +192,7 @@
   },
   {
    "id": "iec-simple-guide",
-   "date": "2026-11-19",
+   "date": "2026-11-18",
    "cat": "DGFT",
    "title": "Import Export Code (IEC) in simple words: the 10-digit number every importer and exporter needs",
    "excerpt": "What an IEC is, who needs it, how it is obtained and why it must be kept updated.",
@@ -208,7 +208,7 @@
   },
   {
    "id": "rosctl-simple-guide",
-   "date": "2026-11-21",
+   "date": "2026-11-23",
    "cat": "DGFT",
    "title": "RoSCTL in simple words: getting back taxes on garment and made-up exports",
    "excerpt": "What the Rebate of State and Central Taxes and Levies scheme covers and how a claim is made.",
@@ -216,7 +216,7 @@
   },
   {
    "id": "sez-simple-guide",
-   "date": "2026-11-22",
+   "date": "2026-11-25",
    "cat": "General",
    "title": "Special Economic Zones (SEZ) in simple words",
    "excerpt": "What an SEZ is, what benefits a unit gets, and the main conditions that come with them.",
@@ -224,7 +224,7 @@
   },
   {
    "id": "private-limited-company-simple-guide",
-   "date": "2026-11-23",
+   "date": "2026-11-26",
    "cat": "Company law",
    "title": "Starting a private limited company in India: the basic steps",
    "excerpt": "A plain walk through what a private company is and how it is incorporated with the Registrar of Companies.",
@@ -232,7 +232,7 @@
   },
   {
    "id": "trademark-registration-simple-guide",
-   "date": "2026-11-24",
+   "date": "2026-11-27",
    "cat": "Intellectual property",
    "title": "Trademark registration in simple words: protect your brand name and logo",
    "excerpt": "What a trademark is and how it moves from application to registration in India.",
@@ -240,7 +240,7 @@
   },
   {
    "id": "customs-show-cause-notice-simple-guide",
-   "date": "2026-11-25",
+   "date": "2026-11-30",
    "cat": "CBIC",
    "title": "Customs show cause notice in simple words: what it is and what happens next",
    "excerpt": "What a show cause notice means, the stages that follow, and why the reply and records matter.",
@@ -248,7 +248,7 @@
   },
   {
    "id": "bill-of-entry-shipping-bill",
-   "date": "2026-11-26",
+   "date": "2026-12-01",
    "cat": "CBIC",
    "title": "Bill of Entry and Shipping Bill in simple words",
    "excerpt": "The two basic customs documents for importing and exporting goods.",
@@ -256,7 +256,7 @@
   },
   {
    "id": "hs-code-classification",
-   "date": "2026-11-27",
+   "date": "2026-12-03",
    "cat": "CBIC",
    "title": "HS code classification in simple words",
    "excerpt": "How goods are classified and why the right code decides your duty.",
@@ -264,7 +264,7 @@
   },
   {
    "id": "customs-valuation",
-   "date": "2026-11-28",
+   "date": "2026-12-04",
    "cat": "CBIC",
    "title": "Customs valuation in simple words: on what value is duty charged?",
    "excerpt": "The transaction value principle and what can be added to it.",
@@ -272,7 +272,7 @@
   },
   {
    "id": "anti-dumping-duty-cvd-safeguard",
-   "date": "2026-11-29",
+   "date": "2026-12-07",
    "cat": "CBIC",
    "title": "Anti-dumping, countervailing and safeguard duty in simple words",
    "excerpt": "Three extra duties that protect local industry from unfair or sudden imports.",
@@ -280,7 +280,7 @@
   },
   {
    "id": "rules-of-origin-fta",
-   "date": "2026-11-30",
+   "date": "2026-12-08",
    "cat": "DGFT",
    "title": "Rules of origin and Free Trade Agreements in simple words",
    "excerpt": "How a certificate of origin helps you get a lower duty under a trade agreement.",
@@ -288,7 +288,7 @@
   },
   {
    "id": "customs-advance-ruling",
-   "date": "2026-12-01",
+   "date": "2026-12-09",
    "cat": "CBIC",
    "title": "Advance ruling under customs in simple words",
    "excerpt": "Getting a binding view on classification or duty before you import.",
@@ -296,7 +296,7 @@
   },
   {
    "id": "bonded-warehouse-customs",
-   "date": "2026-12-02",
+   "date": "2026-12-10",
    "cat": "CBIC",
    "title": "Customs bonded warehouse in simple words",
    "excerpt": "Storing imported goods without paying duty until they are cleared.",
@@ -304,7 +304,7 @@
   },
   {
    "id": "customs-refund",
-   "date": "2026-12-03",
+   "date": "2026-12-11",
    "cat": "CBIC",
    "title": "Customs duty refund in simple words",
    "excerpt": "When duty can be claimed back and the time limit to apply.",
@@ -312,7 +312,7 @@
   },
   {
    "id": "customs-appeals",
-   "date": "2026-12-04",
+   "date": "2026-12-15",
    "cat": "CBIC",
    "title": "Customs appeals in simple words: where to go if you disagree",
    "excerpt": "The ladder of appeals from the adjudicating officer's order.",
@@ -320,7 +320,7 @@
   },
   {
    "id": "aeo-programme",
-   "date": "2026-12-05",
+   "date": "2026-12-16",
    "cat": "CBIC",
    "title": "Authorised Economic Operator (AEO) in simple words",
    "excerpt": "A trusted-trader status that can make customs clearance faster.",
@@ -328,7 +328,7 @@
   },
   {
    "id": "export-obligation-eodc",
-   "date": "2026-12-06",
+   "date": "2026-12-17",
    "cat": "DGFT",
    "title": "Export obligation and EODC in simple words",
    "excerpt": "What it means to fulfil an export obligation and why the discharge certificate matters.",
@@ -336,7 +336,7 @@
   },
   {
    "id": "foreign-trade-policy",
-   "date": "2026-12-07",
+   "date": "2026-12-18",
    "cat": "DGFT",
    "title": "Foreign Trade Policy in simple words",
    "excerpt": "What the policy is and how it guides every exporter and importer.",
@@ -344,7 +344,7 @@
   },
   {
    "id": "rcmc-export-promotion-councils",
-   "date": "2026-12-08",
+   "date": "2026-12-21",
    "cat": "DGFT",
    "title": "RCMC in simple words: Registration-Cum-Membership Certificate",
    "excerpt": "Why exporters join an export promotion council.",
@@ -352,7 +352,7 @@
   },
   {
    "id": "aa-vs-moowr-vs-epcg",
-   "date": "2026-12-09",
+   "date": "2026-12-22",
    "cat": "DGFT",
    "title": "Advance Authorisation, EPCG and MOOWR compared in simple words",
    "excerpt": "Three schemes that are often confused, and what each one really does.",
@@ -360,7 +360,7 @@
   },
   {
    "id": "eou-scheme",
-   "date": "2026-12-10",
+   "date": "2026-12-23",
    "cat": "DGFT",
    "title": "100% Export Oriented Unit (EOU) in simple words",
    "excerpt": "A unit that exports all it makes and gets duty-free inputs.",
@@ -368,7 +368,7 @@
   },
   {
    "id": "restricted-prohibited-imports",
-   "date": "2026-12-11",
+   "date": "2026-12-28",
    "cat": "DGFT",
    "title": "Restricted and prohibited goods in simple words",
    "excerpt": "Why some goods cannot be imported or exported freely.",
@@ -376,7 +376,7 @@
   },
   {
    "id": "confiscation-penalty-customs",
-   "date": "2026-12-12",
+   "date": "2026-12-29",
    "cat": "CBIC",
    "title": "Confiscation and penalty under customs in simple words",
    "excerpt": "When goods can be seized and what penalty can follow.",
@@ -384,7 +384,7 @@
   },
   {
    "id": "self-assessment-section-17",
-   "date": "2026-12-13",
+   "date": "2026-12-30",
    "cat": "CBIC",
    "title": "Self-assessment in customs in simple words",
    "excerpt": "You calculate your own duty, and the officer can check it.",
@@ -392,7 +392,7 @@
   },
   {
    "id": "amendment-of-customs-documents",
-   "date": "2026-12-14",
+   "date": "2026-12-31",
    "cat": "CBIC",
    "title": "Correcting a Bill of Entry or Shipping Bill in simple words",
    "excerpt": "What can be amended after filing, and when.",
@@ -400,7 +400,7 @@
   },
   {
    "id": "llp-vs-company",
-   "date": "2026-12-15",
+   "date": "2027-01-01",
    "cat": "Company law",
    "title": "LLP or private limited company: which one? In simple words",
    "excerpt": "The main differences between the two common structures.",
@@ -408,7 +408,7 @@
   },
   {
    "id": "one-person-company",
-   "date": "2026-12-16",
+   "date": "2027-01-04",
    "cat": "Company law",
    "title": "One Person Company (OPC) in simple words",
    "excerpt": "A company with a single owner.",
@@ -416,7 +416,7 @@
   },
   {
    "id": "company-annual-compliance",
-   "date": "2026-12-17",
+   "date": "2027-01-05",
    "cat": "Company law",
    "title": "Annual compliance of a company in simple words",
    "excerpt": "The yearly filings that every company must make.",
@@ -424,7 +424,7 @@
   },
   {
    "id": "directors-duties-din",
-   "date": "2026-12-18",
+   "date": "2027-01-07",
    "cat": "Company law",
    "title": "Directors in simple words: DIN, duties and responsibility",
    "excerpt": "Who is a director and what the law expects of one.",
@@ -432,7 +432,7 @@
   },
   {
    "id": "moa-aoa-simple",
-   "date": "2026-12-19",
+   "date": "2027-01-08",
    "cat": "Company law",
    "title": "Memorandum and Articles of Association in simple words",
    "excerpt": "The two founding documents of a company.",
@@ -440,7 +440,7 @@
   },
   {
    "id": "strike-off-company",
-   "date": "2026-12-20",
+   "date": "2027-01-11",
    "cat": "Company law",
    "title": "Closing a company by striking off in simple words",
    "excerpt": "How an inactive company can be removed from the register.",
@@ -448,7 +448,7 @@
   },
   {
    "id": "share-allotment-transfer",
-   "date": "2026-12-21",
+   "date": "2027-01-12",
    "cat": "Company law",
    "title": "Allotment and transfer of shares in simple words",
    "excerpt": "The two ways a person comes to hold shares.",
@@ -456,7 +456,7 @@
   },
   {
    "id": "fema-foreign-investment",
-   "date": "2026-12-22",
+   "date": "2027-01-13",
    "cat": "Company law",
    "title": "FEMA and foreign investment in simple words",
    "excerpt": "The basic rules when a foreign person invests in an Indian company.",
@@ -464,7 +464,7 @@
   },
   {
    "id": "copyright-simple-guide",
-   "date": "2026-12-23",
+   "date": "2027-01-18",
    "cat": "Intellectual property",
    "title": "Copyright in simple words",
    "excerpt": "What copyright protects and how long it lasts.",
@@ -472,7 +472,7 @@
   },
   {
    "id": "patent-simple-guide",
-   "date": "2026-12-24",
+   "date": "2027-01-19",
    "cat": "Intellectual property",
    "title": "Patents in simple words",
    "excerpt": "What can be patented and the basic process.",
@@ -480,7 +480,7 @@
   },
   {
    "id": "design-registration-simple",
-   "date": "2026-12-25",
+   "date": "2027-01-21",
    "cat": "Intellectual property",
    "title": "Design registration in simple words",
    "excerpt": "Protecting the look of a product.",
@@ -488,7 +488,7 @@
   },
   {
    "id": "trademark-opposition-renewal",
-   "date": "2026-12-26",
+   "date": "2027-01-22",
    "cat": "Intellectual property",
    "title": "Trademark opposition and renewal in simple words",
    "excerpt": "What happens when someone objects to your mark and how to keep it alive.",
@@ -496,7 +496,7 @@
   },
   {
    "id": "geographical-indications",
-   "date": "2026-12-27",
+   "date": "2027-01-25",
    "cat": "Intellectual property",
    "title": "Geographical Indications (GI) in simple words",
    "excerpt": "Protection for products linked to a place.",
@@ -504,7 +504,7 @@
   },
   {
    "id": "ip-licence-assignment",
-   "date": "2026-12-28",
+   "date": "2027-01-27",
    "cat": "Intellectual property",
    "title": "IP licence and assignment in simple words",
    "excerpt": "Two ways to let another person use or own your intellectual property.",
@@ -512,7 +512,7 @@
   },
   {
    "id": "legal-notice-simple",
-   "date": "2026-12-29",
+   "date": "2027-01-28",
    "cat": "Extra services",
    "title": "Legal notice in simple words",
    "excerpt": "What a legal notice is and what a good one contains.",
@@ -520,7 +520,7 @@
   },
   {
    "id": "agreement-drafting-basics",
-   "date": "2026-12-30",
+   "date": "2027-01-29",
    "cat": "Extra services",
    "title": "What a good business agreement contains, in simple words",
    "excerpt": "The key parts of a contract that prevent disputes.",
@@ -528,7 +528,7 @@
   },
   {
    "id": "year-end-compliance-checklist",
-   "date": "2026-12-31",
+   "date": "2027-02-01",
    "cat": "General",
    "title": "Year-end checklist for importers, exporters and companies",
    "excerpt": "A simple list of things to review as the year closes.",
@@ -544,7 +544,7 @@
   },
   {
    "id": "fta-how-to-claim",
-   "date": "2026-11-26",
+   "date": "2026-12-02",
    "cat": "DGFT",
    "title": "How to claim benefit under an FTA: origin, proof and risks (FTA notes 2)",
    "excerpt": "The common steps for an importer or exporter: origin criteria, proof of origin, direct shipment and verification.",
@@ -552,7 +552,7 @@
   },
   {
    "id": "fta-asia-agreements",
-   "date": "2026-12-03",
+   "date": "2026-12-14",
    "cat": "DGFT",
    "title": "India's agreements in Asia: ASEAN, Japan, Korea, Singapore, Malaysia, Thailand (FTA notes 3)",
    "excerpt": "Detailed notes on India's older FTAs and CEPAs with East and South-East Asian partners.",
@@ -560,7 +560,7 @@
   },
   {
    "id": "fta-south-asia-agreements",
-   "date": "2026-12-10",
+   "date": "2026-12-24",
    "cat": "DGFT",
    "title": "India's agreements in South Asia and the developing world: SAFTA, Sri Lanka, Nepal, Bhutan, APTA, GSTP (FTA notes 4)",
    "excerpt": "Notes on the regional and developing-country trade agreements.",
@@ -568,7 +568,7 @@
   },
   {
    "id": "fta-gulf-africa-oceania",
-   "date": "2026-12-17",
+   "date": "2027-01-06",
    "cat": "DGFT",
    "title": "India's agreements with the UAE, Oman, Mauritius, Australia and New Zealand (FTA notes 5)",
    "excerpt": "Detailed notes on India's newer agreements with Gulf, African and Pacific partners.",
@@ -576,7 +576,7 @@
   },
   {
    "id": "fta-europe-agreements",
-   "date": "2026-12-24",
+   "date": "2027-01-20",
    "cat": "DGFT",
    "title": "India's agreements with the UK, EFTA and the European Union (FTA notes 6)",
    "excerpt": "Detailed notes on the UK CETA, the EFTA TEPA and the EU FTA.",
@@ -584,7 +584,7 @@
   },
   {
    "id": "fta-americas-negotiations",
-   "date": "2026-12-31",
+   "date": "2027-02-02",
    "cat": "DGFT",
    "title": "Chile, MERCOSUR and agreements under negotiation (FTA notes 7)",
    "excerpt": "The PTAs in the Americas and the list of agreements still being negotiated.",
@@ -592,7 +592,7 @@
   },
   {
    "id": "re-import-of-exported-goods",
-   "date": "2027-01-01",
+   "date": "2027-02-03",
    "cat": "CBIC",
    "title": "Re-import of exported goods in simple words",
    "excerpt": "What happens when goods sent abroad come back to India.",
@@ -600,7 +600,7 @@
   },
   {
    "id": "customs-broker-role",
-   "date": "2027-01-02",
+   "date": "2027-02-04",
    "cat": "CBIC",
    "title": "Customs broker in simple words",
    "excerpt": "Who a customs broker is and what the importer remains responsible for.",
@@ -608,7 +608,7 @@
   },
   {
    "id": "provisional-assessment-customs",
-   "date": "2027-01-03",
+   "date": "2027-02-05",
    "cat": "CBIC",
    "title": "Provisional assessment in simple words",
    "excerpt": "Clearing goods before the final duty is decided.",
@@ -616,7 +616,7 @@
   },
   {
    "id": "customs-examination-testing",
-   "date": "2027-01-04",
+   "date": "2027-02-08",
    "cat": "CBIC",
    "title": "Examination and testing of imported goods in simple words",
    "excerpt": "What happens when customs examines or samples your cargo.",
@@ -624,7 +624,7 @@
   },
   {
    "id": "export-proceeds-realisation",
-   "date": "2027-01-05",
+   "date": "2027-02-09",
    "cat": "DGFT",
    "title": "Export proceeds and realisation in simple words",
    "excerpt": "Why money from an export must come back to India.",
@@ -632,7 +632,7 @@
   },
   {
    "id": "export-of-services-basics",
-   "date": "2027-01-06",
+   "date": "2027-02-10",
    "cat": "General",
    "title": "Export of services in simple words",
    "excerpt": "What counts as an export of services and why it matters for tax.",
@@ -640,7 +640,7 @@
   },
   {
    "id": "reading-ftp-hbp-notifications",
-   "date": "2027-01-07",
+   "date": "2027-02-11",
    "cat": "DGFT",
    "title": "FTP, Handbook and notifications: how to read them together",
    "excerpt": "Which document rules which question.",
@@ -648,7 +648,7 @@
   },
   {
    "id": "status-holder-recognition",
-   "date": "2027-01-08",
+   "date": "2027-02-12",
    "cat": "DGFT",
    "title": "Status Holder recognition in simple words",
    "excerpt": "Recognition for exporters with a good export record.",
@@ -656,7 +656,7 @@
   },
   {
    "id": "deemed-exports",
-   "date": "2027-01-09",
+   "date": "2027-02-15",
    "cat": "DGFT",
    "title": "Deemed exports in simple words",
    "excerpt": "Supplies within India that are treated like exports.",
@@ -664,7 +664,7 @@
   },
   {
    "id": "provisional-release-seized-goods",
-   "date": "2027-01-10",
+   "date": "2027-02-16",
    "cat": "CBIC",
    "title": "Provisional release of seized goods in simple words",
    "excerpt": "Getting goods back on a bond while the case continues.",
@@ -672,7 +672,7 @@
   },
   {
    "id": "customs-bonds-guarantees",
-   "date": "2027-01-11",
+   "date": "2027-02-17",
    "cat": "CBIC",
    "title": "Bonds and bank guarantees under customs in simple words",
    "excerpt": "The promises you give customs when a scheme needs them.",
@@ -680,7 +680,7 @@
   },
   {
    "id": "uncleared-goods-section-48",
-   "date": "2027-01-12",
+   "date": "2027-02-18",
    "cat": "CBIC",
    "title": "Uncleared imported goods in simple words",
    "excerpt": "What happens when imported goods are not cleared in time.",
@@ -688,7 +688,7 @@
   },
   {
    "id": "section-8-company",
-   "date": "2027-01-13",
+   "date": "2027-02-19",
    "cat": "Company law",
    "title": "Section 8 company in simple words",
    "excerpt": "A company formed for charitable or similar objects.",
@@ -696,7 +696,7 @@
   },
   {
    "id": "board-meetings-minutes",
-   "date": "2027-01-14",
+   "date": "2027-02-22",
    "cat": "Company law",
    "title": "Board meetings and minutes in simple words",
    "excerpt": "The basic rules for how directors meet and record decisions.",
@@ -704,7 +704,7 @@
   },
   {
    "id": "convert-firm-to-company-llp",
-   "date": "2027-01-15",
+   "date": "2027-02-23",
    "cat": "Company law",
    "title": "Converting a partnership firm into a company or LLP in simple words",
    "excerpt": "How an existing business can move into a company form.",
@@ -712,7 +712,7 @@
   },
   {
    "id": "change-registered-office",
-   "date": "2027-01-16",
+   "date": "2027-02-24",
    "cat": "Company law",
    "title": "Changing a company's registered office in simple words",
    "excerpt": "What is needed to move the registered office.",
@@ -720,7 +720,7 @@
   },
   {
    "id": "winding-up-company-basics",
-   "date": "2027-01-17",
+   "date": "2027-02-25",
    "cat": "Company law",
    "title": "Winding up a company in simple words",
    "excerpt": "The main ways a company ends.",
@@ -728,7 +728,7 @@
   },
   {
    "id": "auditor-appointment-basics",
-   "date": "2027-01-18",
+   "date": "2027-02-26",
    "cat": "Company law",
    "title": "Auditors of a company in simple words",
    "excerpt": "Who appoints the auditor and for how long.",
@@ -736,7 +736,7 @@
   },
   {
    "id": "company-name-reservation",
-   "date": "2027-01-19",
+   "date": "2027-03-01",
    "cat": "Company law",
    "title": "Choosing a company name in simple words",
    "excerpt": "What the Registrar looks at when approving a name.",
@@ -744,7 +744,7 @@
   },
   {
    "id": "trademark-classes-nice",
-   "date": "2027-01-20",
+   "date": "2027-03-02",
    "cat": "Intellectual property",
    "title": "Trademark classes in simple words",
    "excerpt": "How goods and services are grouped for registration.",
@@ -752,7 +752,7 @@
   },
   {
    "id": "passing-off-simple",
-   "date": "2027-01-21",
+   "date": "2027-03-03",
    "cat": "Intellectual property",
    "title": "Passing off in simple words",
    "excerpt": "Protection for a brand even without registration.",
@@ -760,7 +760,7 @@
   },
   {
    "id": "software-copyright",
-   "date": "2027-01-22",
+   "date": "2027-03-04",
    "cat": "Intellectual property",
    "title": "Copyright in software in simple words",
    "excerpt": "How the law protects computer programs.",
@@ -768,7 +768,7 @@
   },
   {
    "id": "ip-ownership-employees-contractors",
-   "date": "2027-01-23",
+   "date": "2027-03-05",
    "cat": "Intellectual property",
    "title": "Who owns the IP: employees and contractors in simple words",
    "excerpt": "How to avoid disputes over creations made for a business.",
@@ -776,7 +776,7 @@
   },
   {
    "id": "domain-names-trademarks",
-   "date": "2027-01-24",
+   "date": "2027-03-08",
    "cat": "Intellectual property",
    "title": "Domain names and trademarks in simple words",
    "excerpt": "How a website name relates to brand rights.",
@@ -784,7 +784,7 @@
   },
   {
    "id": "consumer-protection-basics",
-   "date": "2027-01-25",
+   "date": "2027-03-09",
    "cat": "General",
    "title": "Consumer Protection Act, 2019 in simple words",
    "excerpt": "How a consumer can raise a complaint.",
@@ -792,7 +792,7 @@
   },
   {
    "id": "cheque-bounce-section-138",
-   "date": "2027-01-26",
+   "date": "2027-03-11",
    "cat": "General",
    "title": "Cheque dishonour under Section 138 in simple words",
    "excerpt": "The steps after a cheque is returned unpaid.",
@@ -800,7 +800,7 @@
   },
   {
    "id": "limitation-periods-overview",
-   "date": "2027-01-27",
+   "date": "2027-03-12",
    "cat": "General",
    "title": "Limitation in simple words: how long you have to go to court",
    "excerpt": "Why late claims can fail.",
@@ -808,7 +808,7 @@
   },
   {
    "id": "civil-suit-stages",
-   "date": "2027-01-28",
+   "date": "2027-03-15",
    "cat": "General",
    "title": "How a civil suit proceeds in simple words",
    "excerpt": "The main stages from plaint to decree.",
@@ -816,7 +816,7 @@
   },
   {
    "id": "arbitration-basics",
-   "date": "2027-01-29",
+   "date": "2027-03-16",
    "cat": "General",
    "title": "Arbitration in simple words",
    "excerpt": "A private way of settling business disputes.",
@@ -824,7 +824,7 @@
   },
   {
    "id": "power-of-attorney-basics",
-   "date": "2027-01-30",
+   "date": "2027-03-17",
    "cat": "General",
    "title": "Power of attorney in simple words",
    "excerpt": "Letting another person act for you.",
@@ -832,7 +832,7 @@
   },
   {
    "id": "how-to-read-a-customs-notification",
-   "date": "2027-01-31",
+   "date": "2027-03-18",
    "cat": "CBIC",
    "title": "How to read a customs notification in simple words",
    "excerpt": "A short guide to the parts of a notification and what they mean.",
