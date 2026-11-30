@@ -126,7 +126,8 @@ button{font:inherit;color:inherit}
 /* services */
 .sv-head{display:grid;gap:18px;margin-bottom:clamp(28px,4vw,52px)}
 .sv-lede{margin:0;max-width:56ch;color:var(--mute);font-size:1.15rem}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:22px}
+@media (max-width:1150px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tab{display:grid;gap:6px;text-align:left;padding:18px 18px 16px;background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:0;cursor:pointer;box-shadow:0 0 0 var(--ink);transition:transform .2s,box-shadow .2s,background .2s;min-width:0}
 .tab:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
@@ -486,7 +487,7 @@ body{font-size:17px}
 .big{font-size:clamp(2.4rem,7vw,5.6rem);line-height:1.02;letter-spacing:-.01em;font-weight:800}
 .c-big{font-size:clamp(2.6rem,8vw,6.4rem);line-height:1.02;letter-spacing:-.01em;font-weight:800}
 .flap{font-size:clamp(2.1rem,6.6vw,5.6rem);line-height:1.05;font-weight:800}
-.tab .code{font-size:clamp(1.35rem,2.3vw,1.9rem);line-height:1.1;font-weight:800;overflow-wrap:anywhere}
+.tab .code{font-size:clamp(1.15rem,1.75vw,1.6rem);line-height:1.15;font-weight:800;overflow-wrap:break-word;hyphens:auto}
 .p-head h3{font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.1;font-weight:800}
 .svc h4{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.2;font-weight:700;letter-spacing:0}
 .row h3{font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.2;font-weight:700}
@@ -950,6 +951,22 @@ var SERVICES=[
   ["Semiconductor integrated circuit layout-design","Registration of layout-designs under the Semiconductor Integrated Circuits Layout-Design Act, 2000."],
   ["Plant variety protection","Registration under the Protection of Plant Varieties and Farmers' Rights Act, 2001."],
   ["Trade secrets and confidential information","Confidentiality and non-disclosure agreements to protect information that is not registered."]]},
+ {id:"industrial",code:"Industrial",label:"Industrial and Labour Laws",law:"Labour Codes \u00b7 Industrial relations \u00b7 Provident fund and ESI \u00b7 Factory, safety and other industrial laws",items:[
+  ["Labour Codes compliance","Understanding and meeting the four Labour Codes (wages, industrial relations, social security, and occupational safety, health and working conditions) and the rules made under them."],
+  ["Wages, bonus and minimum wages","Payment of wages, minimum wages, bonus, deductions and equal remuneration."],
+  ["Industrial relations","Standing orders, lay-off, retrenchment, closure, strikes and lock-outs, and trade unions."],
+  ["Labour disputes and tribunals","Conciliation, labour courts and industrial tribunals, including replies and representation."],
+  ["Provident Fund and ESI","Registration, returns, assessments, inspections and notices under the provident fund and employees' state insurance laws."],
+  ["Gratuity and social security","Gratuity, maternity benefit, employees' compensation and other social security benefits."],
+  ["Factory licence and workplace safety","Factory registration and licence, safety requirements, and inspections."],
+  ["Contract labour and migrant workers","Licences and compliance for contractors and principal employers, and rules for inter-state migrant workers."],
+  ["Shops and establishments","Registration and compliance under the state Shops and Establishments law."],
+  ["Prevention of sexual harassment at work (POSH)","Policy, Internal Committee set-up and annual compliance under the POSH Act, 2013."],
+  ["Employment contracts and HR policies","Appointment letters, employment agreements, service rules, notice and termination."],
+  ["Labour department notices and inspections","Replies to notices from labour authorities, hearings and inspection records."],
+  ["Environmental and pollution control consents","Consent to establish and operate, and other approvals for industrial units under the pollution control laws."],
+  ["Legal metrology","Registration and labelling requirements for weights, measures and packaged goods."],
+ ]},
  {id:"extra",code:"Extra",label:"Extra services",law:"Drafting \u00b7 Notices \u00b7 Legal opinions \u00b7 Disputes",items:[
   ["Drafting of agreements","Agreements, MoUs and deeds, drafted or vetted."],
   ["Legal opinions","Written legal opinions on your question."],
