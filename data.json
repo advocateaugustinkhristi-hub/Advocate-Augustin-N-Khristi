@@ -1008,6 +1008,70 @@
    "cat": "Bare Acts",
    "desc": "Act No. 12 of 2003, on anti-competitive agreements, abuse of dominant position and combinations. This copy includes amendments only up to 2009, so later changes (such as the Competition (Amendment) Act, 2023) are not included. Check the latest version before relying on it.",
    "url": "reading/competition-act-2002.pdf"
+  },
+  {
+   "id": "code-on-wages-2019",
+   "date": "2026-11-30",
+   "title": "The Code on Wages, 2019 (Act No. 29 of 2019)",
+   "cat": "Bare Acts",
+   "desc": "Labour Code. Minimum wages, payment of wages, bonus and equal remuneration. Gazette text as enacted in 2019, so later amendments and rules are not included. Check the latest version before relying on it.",
+   "url": "reading/code-on-wages-2019.pdf"
+  },
+  {
+   "id": "industrial-relations-code-2020",
+   "date": "2026-11-30",
+   "title": "The Industrial Relations Code, 2020 (Act No. 35 of 2020), as on 2 April 2026",
+   "cat": "Bare Acts",
+   "desc": "Labour Code. Trade unions, standing orders, lay-off, retrenchment, closure, strikes and the settlement of industrial disputes.",
+   "url": "reading/industrial-relations-code-2020.pdf"
+  },
+  {
+   "id": "code-on-social-security-2020",
+   "date": "2026-11-30",
+   "title": "The Code on Social Security, 2020 (Act No. 36 of 2020), as on 21 November 2025",
+   "cat": "Bare Acts",
+   "desc": "Labour Code. Provident fund, ESI, gratuity, maternity benefit and other social security for workers. Converted from a text file, so the layout is plain.",
+   "url": "reading/code-on-social-security-2020.pdf"
+  },
+  {
+   "id": "osh-code-2020-bill",
+   "date": "2026-11-30",
+   "title": "The Occupational Safety, Health and Working Conditions Code, 2020 (Bill No. 122 of 2020)",
+   "cat": "Bare Acts",
+   "desc": "Labour Code. This is the Bill as introduced in Lok Sabha, not the enacted Act (Act No. 37 of 2020), so the final text may differ. Please check the Gazette text before relying on it.",
+   "url": "reading/osh-code-2020-bill-122.pdf"
+  },
+  {
+   "id": "factories-act-1948",
+   "date": "2026-11-30",
+   "title": "The Factories Act, 1948",
+   "cat": "Bare Acts",
+   "desc": "Labour and industrial law. Registration, licensing, health, safety and working hours in factories. Please check whether later amendments or the Labour Codes now apply.",
+   "url": "reading/factories-act-1948.pdf"
+  },
+  {
+   "id": "posh-act-2013",
+   "date": "2026-11-30",
+   "title": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (POSH Act)",
+   "cat": "Bare Acts",
+   "desc": "Labour and industrial law. Internal Complaints Committee, complaint procedure and employer duties.",
+   "url": "reading/posh-act-2013.pdf"
+  },
+  {
+   "id": "water-act-1974",
+   "date": "2026-11-30",
+   "title": "The Water (Prevention and Control of Pollution) Act, 1974",
+   "cat": "Bare Acts",
+   "desc": "Labour and industrial law. Central and State Pollution Control Boards, consent to establish and operate industries, and penalties. Please check for later amendments.",
+   "url": "reading/water-act-1974.pdf"
+  },
+  {
+   "id": "jan-vishwas-act-2026",
+   "date": "2026-11-30",
+   "title": "The Jan Vishwas (Amendment of Provisions) Act, 2026 (Act No. 8 of 2026)",
+   "cat": "Bare Acts",
+   "desc": "Amends several enactments to decriminalise and rationalise offences. Assented 7 April 2026. Converted from a text file, so the layout is plain.",
+   "url": "reading/jan-vishwas-act-2026.pdf"
   }
  ]
 }
