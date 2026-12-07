@@ -594,7 +594,7 @@ html[lang="hi"] body{line-height:1.7}
       <button class="tphone" id="top-phone" type="button" hidden></button>
       <a class="tphone" id="top-email" href="#" hidden style="text-decoration:none"></a>
       <button class="lang-btn lang-toggle" id="lang-btn" type="button" lang="hi" aria-label="Change language">हिन्दी</button>
-      <button class="top-ask" id="top-ask" type="button">Contact</button>
+      <button class="top-ask" id="top-ask" type="button">Details</button>
       <button class="owner-pill" id="owner-btn" type="button" hidden><i aria-hidden="true"></i><span>Owner tools</span></button>
       <button class="menu-btn" id="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false">Menu <i aria-hidden="true"></i></button>
     </div>
@@ -618,7 +618,7 @@ html[lang="hi"] body{line-height:1.7}
         <li><a href="#updates" data-go="#updates" style="--i:6">Updates<small>Notifications</small></a></li>
         <li><a href="#blogs" data-go="#blogs" style="--i:7">Blogs<small>Articles</small></a></li>
         <li><a href="#library" data-go="#library" style="--i:8">Reading Material<small>Reference</small></a></li>
-        <li><a href="#contact" data-go="#contact" style="--i:9">Contact<small>Details</small></a></li>
+        <li><a href="#contact" data-go="#contact" style="--i:9">Details<small>Address and phone</small></a></li>
       </ul>
       <div class="mside" id="mside"></div>
     </div>
@@ -635,7 +635,7 @@ html[lang="hi"] body{line-height:1.7}
     </h1>
     <p class="hero-enrol" id="hero-enrol" hidden></p>
     <div class="hero-row">
-      <p class="cta"><a class="btn solid mag" href="#services" data-go="#services">Areas of practice</a><button class="btn line mag" type="button" id="hero-contact">Contact</button></p>
+      <p class="cta"><a class="btn solid mag" href="#services" data-go="#services">Areas of practice</a><button class="btn line mag" type="button" id="hero-contact">Details</button></p>
       <span class="hint">Use the arrows below, swipe, or scroll to turn the page</span>
     </div>
   </div>
@@ -681,10 +681,10 @@ html[lang="hi"] body{line-height:1.7}
     <div class="posts" id="posts"></div>
   </div>
 </div></section>
-<section class="scene s-contact contact" id="contact" data-tone="light" data-label="Contact" aria-label="Contact"><div class="sc-in">
+<section class="scene s-contact contact" id="contact" data-tone="light" data-label="Details" aria-label="Details"><div class="sc-in">
   <div class="wrap">
-    <span class="eyebrow">Contact</span>
-    <h2 class="c-big wipe">Contact</h2>
+    <span class="eyebrow">Details</span>
+    <h2 class="c-big wipe">Details</h2>
     <div class="c-grid">
       <div>
         <p class="pending" id="contact-pending" hidden>My contact details are being added to this page.</p>
@@ -701,7 +701,7 @@ html[lang="hi"] body{line-height:1.7}
             <div class="rf"><label for="rf-phone">Phone</label><input id="rf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 ..."></div>
             <div class="rf full"><label for="rf-services">Your message</label><textarea id="rf-services" name="services"></textarea></div>
           </div>
-          <button class="btn solid rsub" type="submit">Prepare message</button>
+          <button class="btn solid rsub" type="submit">Submit</button>
         </form>
         <div class="rres" id="rres" hidden></div>
       </div>
@@ -759,13 +759,13 @@ setTimeout(function(){var b=document.getElementById("gate-ok");if(b&&!g.hidden)b
     <h1 id="r-title"></h1>
     <div class="meta" id="r-meta"></div>
     <div class="article" id="r-body"></div>
-    <div class="reader-cta" hidden style="display:none"><button class="btn ink" id="r-ask" type="button">Contact</button></div>
+    <div class="reader-cta" hidden style="display:none"><button class="btn ink" id="r-ask" type="button">Details</button></div>
   </div>
 </article>
 
 <div class="scrim" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
   <div class="sheet">
-    <div class="sheet-head"><h3 id="sheet-title">Contact</h3><button class="x" id="sheet-x" type="button" aria-label="Close">&times;</button></div>
+    <div class="sheet-head"><h3 id="sheet-title">Details</h3><button class="x" id="sheet-x" type="button" aria-label="Close">&times;</button></div>
     <p class="lead" id="sheet-lead"></p>
     <div id="sheet-body"></div>
   </div>
@@ -778,7 +778,7 @@ setTimeout(function(){var b=document.getElementById("gate-ok");if(b&&!g.hidden)b
       <button class="dtab" type="button" role="tab" data-tab="u" aria-selected="true">Notifications</button>
       <button class="dtab" type="button" role="tab" data-tab="b" aria-selected="false">Blogs</button>
       <button class="dtab" type="button" role="tab" data-tab="l" aria-selected="false">Reading</button>
-      <button class="dtab" type="button" role="tab" data-tab="c" aria-selected="false">Contact</button>
+      <button class="dtab" type="button" role="tab" data-tab="c" aria-selected="false">Details</button>
     </div>
     <div class="pubbar" id="pubbar"><span id="pub-text">No unpublished changes.</span><button type="button" id="pub">Publish changes</button></div>
 
@@ -1055,7 +1055,7 @@ function renderContact(){
   if(c.email)ms.appendChild(h("div",null,h("div",{class:"k",text:"Email"}),h("div",{class:"v sm",text:c.email})));
   if(c.email2)ms.appendChild(h("div",null,h("div",{class:"k",text:"Other email"}),h("div",{class:"v sm",text:c.email2})));
   if(c.enrol)ms.appendChild(h("div",null,h("div",{class:"k",text:"Enrolment"}),h("div",{class:"v sm",text:c.enrol})));
-  ms.appendChild(h("div",null,h("button",{class:"btn solid",type:"button",text:"Contact",onclick:function(e){closeMenu();openSheet("",e.currentTarget)}})));
+  ms.appendChild(h("div",null,h("button",{class:"btn solid",type:"button",text:"Details",onclick:function(e){closeMenu();openSheet("",e.currentTarget)}})));
   var fe=$("foot-enrol"),ae=$("about-enrol");
   var he=$("hero-enrol");if(he){he.hidden=!c.enrol;he.textContent=c.enrol?"Enrolment: "+c.enrol:""}
   fe.hidden=!c.enrol;fe.textContent=c.enrol?"Enrolment: "+c.enrol:"";
@@ -1072,7 +1072,7 @@ function openSheet(topic,trigger){
   sheetFocus=trigger||document.activeElement;
   var c=state.contact;
   var msg="Hello Advocate Augustin N Khristi, I would like details about: "+(topic||"your services")+".";
-  $("sheet-title").textContent=topic||"Contact";
+  $("sheet-title").textContent=topic||"Details";
   $("sheet-lead").textContent="Contact details are below. Sending a message does not create an advocate-client relationship.";
   var b=$("sheet-body");clear(b);
   var msgSpan=h("span",{text:msg});
