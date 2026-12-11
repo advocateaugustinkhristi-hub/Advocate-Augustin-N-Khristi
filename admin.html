@@ -199,7 +199,7 @@ $("f-l").onsubmit=function(e){
 };
 $("f-c").onsubmit=function(e){
   e.preventDefault();
-  state.contact={phone:$("c-phone").value.trim(),email:$("c-email").value.trim(),email2:$("c-email2").value.trim(),city:$("c-city").value.trim(),enrol:$("c-enrol").value.trim()};
+  state.contact={phone:$("c-phone").value.trim(),email:$("c-email").value.trim(),email2:$("c-email2").value.trim(),city:$("c-city").value.trim(),enrol:$("c-enrol").value.trim(),linkedin:(state.contact&&state.contact.linkedin)||""};
   mark();alert("Contact details saved. Now download data.json.");
 };
 ["u","b","l"].forEach(function(t){$(t+"-cancel").onclick=function(){reset(t)}});
