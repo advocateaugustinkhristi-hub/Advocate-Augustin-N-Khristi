@@ -46,8 +46,12 @@
     ".akb:hover{transform:scale(1.06)}",
     ".akb:focus-visible{outline:3px solid #1d4e89;outline-offset:3px}",
     ".akb .full{width:100%;height:auto;display:block}",
-            ".akb .tip{position:absolute;right:92px;top:14%;white-space:nowrap;background:#fff;color:#0f2a4a;font:600 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s}",
-    ".akb.hint .tip{opacity:1}",
+            ".akb .tip{position:absolute;right:92px;top:14%;white-space:nowrap;background:#fff;color:#0f2a4a;font:600 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:1;pointer-events:none;background:#1f9d57;color:#fff}",
+    ".akb .tip:after{content:'';position:absolute;right:-5px;top:50%;margin-top:-5px;border:5px solid transparent;border-right:0;border-left-color:#1f9d57}",
+    ".akx{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#e7f6ee;border-top:1px solid #cfe9db;font-size:13px;color:#14532d}",
+    ".akx b{font-weight:700;margin-right:2px}",
+    ".akx a{display:inline-block;padding:6px 11px;border-radius:999px;background:#1f9d57;color:#fff;font-weight:600;font-size:12.5px;text-decoration:none}",
+    ".akx a.alt{background:#1d4e89}",
     ".akp{position:fixed;right:16px;bottom:206px;z-index:451;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 230px));display:none;flex-direction:column;background:#fff;color:#16222f;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
     ".akp.open{display:flex}",
     ".akh{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f2a4a;color:#fff}",
@@ -95,7 +99,8 @@
     en: {
       title: "Virtual assistant",
       sub: "Automated assistant, not Advocate Augustin",
-      tip: "Questions? Ask here",
+      tip: "Ask Augustin",
+      askbar: "Ask Augustin directly:",
       ph: "Type your question",
       send: "Send",
       hello: "Hello, I am the automated assistant of this website. I can point you to the information on these pages: areas of work, blog posts, notifications and reading material.",
@@ -122,7 +127,8 @@
     hi: {
       title: "यहाँ पूछें",
       sub: "स्वचालित सहायक, एडवोकेट ऑगस्टिन नहीं",
-      tip: "प्रश्न? यहाँ पूछें",
+      tip: "ऑगस्टिन से पूछें",
+      askbar: "ऑगस्टिन से सीधे पूछें:",
       ph: "अपना प्रश्न लिखें",
       send: "भेजें",
       hello: "नमस्ते, मैं इस वेबसाइट का स्वचालित सहायक हूँ। मैं इन पृष्ठों की जानकारी बता सकता हूँ: कार्य क्षेत्र, ब्लॉग, अधिसूचनाएँ और पठन सामग्री।",
@@ -193,7 +199,7 @@
   }
 
   /* ---------- UI ---------- */
-  var btn, panel, msgs, chips, input, opened = false, started = false, lastUser = "";
+  var btn, panel, msgs, chips, input, askBar, askWa, askMail, opened = false, started = false, lastUser = "";
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
@@ -327,8 +333,17 @@
       chips.appendChild(b);
     });
   }
+  function updateAsk() {
+    var t = tx(), q = (input && input.value.trim()) || lastUser;
+    var txt = q ? (t.waText + "\n\n" + q) : t.waText;
+    askBar.firstChild.textContent = t.askbar;
+    askWa.textContent = t.wa; askMail.textContent = t.mail;
+    askWa.href = "https://wa.me/" + digits() + "?text=" + encodeURIComponent(txt);
+    askMail.href = "mailto:" + email() + "?subject=" + encodeURIComponent(t.mailSub) + "&body=" + encodeURIComponent(txt);
+  }
   function applyLang() {
     var t = tx();
+    updateAsk();
     panel.querySelector(".akh b").textContent = t.title;
     panel.querySelector(".akh small").textContent = t.sub;
     input.placeholder = t.ph; input.setAttribute("aria-label", t.ph);
@@ -368,10 +383,14 @@
     head.appendChild(x);
     msgs = el("div", "akm"); msgs.setAttribute("aria-live", "polite");
     chips = el("div", "akc");
+    askBar = el("div", "akx"); askBar.appendChild(el("b", "", ""));
+    askWa = el("a", "", ""); askWa.target = "_blank"; askWa.rel = "noopener noreferrer";
+    askMail = el("a", "alt", ""); askBar.appendChild(askWa); askBar.appendChild(askMail);
     var form = el("form", "akf"); input = el("input"); input.type = "text"; input.maxLength = 300; input.autocomplete = "off";
     var sb = el("button", "", ""); sb.type = "submit"; form.appendChild(input); form.appendChild(sb);
-    form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
-    panel.appendChild(head); panel.appendChild(msgs); panel.appendChild(chips); panel.appendChild(form);
+    form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); updateAsk(); });
+    input.addEventListener("input", updateAsk);
+    panel.appendChild(head); panel.appendChild(msgs); panel.appendChild(chips); panel.appendChild(askBar); panel.appendChild(form);
     document.body.appendChild(btn); document.body.appendChild(panel);
     btn.addEventListener("click", function () { opened ? close() : open(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && opened) close(); });
