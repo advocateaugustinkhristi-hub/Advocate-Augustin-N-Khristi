@@ -1,0 +1,390 @@
+/* Website assistant: a small, automated question-and-answer helper.
+   It is NOT an AI model and NOT Advocate Augustin. It answers from the
+   pages, posts, notifications and reading material of this website, gives
+   general information only, and offers direct contact options.
+   Avatar picture: put the file avatar.jpg next to index.html. */
+(function () {
+  "use strict";
+  if (window.__akAssistant) return;
+  window.__akAssistant = true;
+
+  var DEFAULT_PHONE = "+91 9727613827";
+  var DEFAULT_EMAIL = "advocateaugustinkhristi@gmail.com";
+  var data = { contact: {}, posts: [], updates: [], library: [] };
+
+  /* ---------- data ---------- */
+  function loadEmbedded() {
+    try {
+      var el = document.getElementById("site-state");
+      if (el) data = JSON.parse(el.textContent);
+    } catch (e) {}
+  }
+  function loadData() {
+    loadEmbedded();
+    try {
+      fetch("data.json", { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && j.posts) data = j; })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  function today() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function isLive(p) {
+    return !p.date || p.date <= today() || /[?&]preview=1/.test(location.search);
+  }
+  function lang() {
+    try { return localStorage.getItem("ak-lang") === "hi" ? "hi" : "en"; } catch (e) { return "en"; }
+  }
+
+  /* ---------- styles ---------- */
+  var css = [
+    ".akb{position:fixed;right:16px;bottom:88px;z-index:450;width:56px;height:56px;border-radius:50%;padding:0;border:2px solid #fff;background:#0f2a4a;box-shadow:0 6px 20px rgba(15,42,74,.35);cursor:pointer;overflow:visible;transition:transform .2s}",
+    ".akb:hover{transform:scale(1.06)}",
+    ".akb:focus-visible{outline:3px solid #1d4e89;outline-offset:3px}",
+    ".akb .av{width:100%;height:100%;border-radius:50%;overflow:hidden;display:block}",
+    ".akb .av img,.akb .av svg{width:100%;height:100%;object-fit:cover;display:block}",
+    ".akb .dot{position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#2fb36b;border:2px solid #fff}",
+    ".akb .tip{position:absolute;right:66px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#0f2a4a;font:600 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s}",
+    ".akb.hint .tip{opacity:1}",
+    ".akp{position:fixed;right:16px;bottom:154px;z-index:451;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 180px));display:none;flex-direction:column;background:#fff;color:#16222f;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
+    ".akp.open{display:flex}",
+    ".akh{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f2a4a;color:#fff}",
+    ".akh .av{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;border:2px solid rgba(255,255,255,.7)}",
+    ".akh .av img,.akh .av svg{width:100%;height:100%;object-fit:cover;display:block}",
+    ".akh b{display:block;font-size:15px}.akh small{display:block;font-size:11.5px;opacity:.85;line-height:1.3}",
+    ".akh button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}",
+    ".akm{flex:1;overflow:auto;padding:12px;background:#f3f6fa;display:flex;flex-direction:column;gap:8px}",
+    ".akm .b{max-width:88%;padding:9px 12px;border-radius:14px;word-wrap:break-word;white-space:pre-wrap}",
+    ".akm .bot{background:#fff;border:1px solid #dfe6ee;align-self:flex-start;border-bottom-left-radius:4px}",
+    ".akm .me{background:#1d4e89;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}",
+    ".akm .note{align-self:center;font-size:11.5px;color:#5b6b7c;text-align:center;padding:2px 8px}",
+    ".akm a.l{display:block;margin-top:6px;color:#1d4e89;font-weight:600;text-decoration:underline}",
+    ".akm .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}",
+    ".akm .acts a{display:inline-block;padding:8px 12px;border-radius:999px;background:#1d4e89;color:#fff;font-weight:600;font-size:13.5px;text-decoration:none}",
+    ".akm .acts a.wa{background:#1f9d57}",
+    ".akc{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0;background:#f3f6fa}",
+    ".akc button{border:1px solid #b9c9dc;background:#fff;color:#0f2a4a;border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer}",
+    ".akc button:hover{background:#e8f0fa}",
+    ".akf{display:flex;gap:8px;padding:10px;background:#f3f6fa;border-top:1px solid #dfe6ee}",
+    ".akf input{flex:1;min-width:0;border:1px solid #b9c9dc;border-radius:999px;padding:10px 14px;font:inherit;background:#fff;color:#16222f}",
+    ".akf button{border:0;border-radius:999px;background:#0f2a4a;color:#fff;padding:0 16px;font-weight:600;cursor:pointer}",
+    ".akd{display:inline-flex;gap:4px}.akd i{width:6px;height:6px;border-radius:50%;background:#8aa0b8;animation:akd 1s infinite}.akd i:nth-child(2){animation-delay:.15s}.akd i:nth-child(3){animation-delay:.3s}",
+    "@keyframes akd{0%,60%,100%{opacity:.3}30%{opacity:1}}",
+    "@media (max-width:520px){.akb{bottom:80px;right:12px;width:52px;height:52px}.akp{right:12px;bottom:142px;height:min(480px,calc(100vh - 160px))}}",
+    "@media print{.akb,.akp{display:none!important}}"
+  ].join("\n");
+
+  /* ---------- avatar ---------- */
+  var fallbackSvg =
+    '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" fill="#1d4e89"/><circle cx="32" cy="25" r="11" fill="#f1d3b3"/><path d="M10 64c2-16 12-22 22-22s20 6 22 22z" fill="#0f2a4a"/><path d="M27 42l5 8 5-8z" fill="#fff"/><path d="M21 22c0-8 5-12 11-12s11 4 11 12c-3-5-7-7-11-7s-8 2-11 7z" fill="#2a2018"/></svg>';
+  function avatarEl() {
+    var wrap = document.createElement("span");
+    wrap.className = "av";
+    var img = new Image();
+    img.alt = "";
+    img.onerror = function () { wrap.innerHTML = fallbackSvg; };
+    img.src = "avatar.jpg";
+    wrap.appendChild(img);
+    return wrap;
+  }
+
+  /* ---------- text (English + Hindi) ---------- */
+  var T = {
+    en: {
+      title: "Ask here",
+      sub: "Automated assistant, not Advocate Augustin",
+      tip: "Questions? Ask here",
+      ph: "Type your question",
+      send: "Send",
+      hello: "Hello, I am the automated assistant of this website. I can point you to the information on these pages: areas of work, blog posts, notifications and reading material.",
+      rule: "I am not a lawyer and not Advocate Augustin. My replies are general information, not legal advice, and no advocate-client relationship is created by chatting with me.",
+      chips: ["Areas of work", "Latest notifications", "Blog topics", "Reading material", "Contact Augustin"],
+      about: "Advocate Augustin N Khristi practises in Vadodara, Gujarat. Enrolment: G/8754/2026, enrolled on 25 October 2026. He has two years of practical experience across legal, tax, finance and industrial work, including customs matters for industrial clients. The About page has more.",
+      services: "The website covers these areas: customs and foreign trade, Free Trade Agreements, company law, intellectual property, and industrial and labour laws. Open the Services page for the detail on each.",
+      blogsIntro: "These posts on the website may help:",
+      noPost: "I could not find a post on that. You can browse all posts on the Blogs page.",
+      updatesIntro: "The latest notifications on the website:",
+      libIntro: "Reading material and bare acts available on the website:",
+      legal: "I cannot give legal advice or an opinion on a particular case. What I can do is point to general information on this website. If you wish to put a matter before Advocate Augustin, that is entirely your own choice, and you may use the options below.",
+      hire: "Under the Bar Council of India rules, an advocate cannot advertise or solicit work through a website, so I cannot recommend or invite you to engage anyone. If you yourself wish to get in touch with Advocate Augustin, the options are below.",
+      contact: "If you wish to write to Advocate Augustin on your own, you may use these options. Sending a message does not create an advocate-client relationship.",
+      disclaimer: "This website is for information only. It is not an advertisement or solicitation, and nothing on it is legal advice. The full disclaimer is shown when you enter the website.",
+      lang: "You can switch between English and Hindi with the button at the top of the page.",
+      thanks: "You are welcome. Ask anything else about this website.",
+      fallback: "I am not sure I understood. You can try the buttons above, or ask about customs, MOOWR, FTAs, company law, intellectual property, labour laws, notifications or reading material. If it is something specific, you may contact Advocate Augustin directly.",
+      more: "More on this website",
+      wa: "WhatsApp", mail: "Email", call: "Call",
+      waText: "Hello Advocate Augustin, I visited your website and I have a query.",
+      mailSub: "Query from website visitor"
+    },
+    hi: {
+      title: "यहाँ पूछें",
+      sub: "स्वचालित सहायक, एडवोकेट ऑगस्टिन नहीं",
+      tip: "प्रश्न? यहाँ पूछें",
+      ph: "अपना प्रश्न लिखें",
+      send: "भेजें",
+      hello: "नमस्ते, मैं इस वेबसाइट का स्वचालित सहायक हूँ। मैं इन पृष्ठों की जानकारी बता सकता हूँ: कार्य क्षेत्र, ब्लॉग, अधिसूचनाएँ और पठन सामग्री।",
+      rule: "मैं वकील नहीं हूँ और न ही एडवोकेट ऑगस्टिन हूँ। मेरे उत्तर सामान्य जानकारी हैं, कानूनी सलाह नहीं, और मुझसे बात करने से वकील-मुवक्किल संबंध नहीं बनता।",
+      chips: ["कार्य क्षेत्र", "ताज़ा अधिसूचनाएँ", "ब्लॉग विषय", "पठन सामग्री", "ऑगस्टिन से संपर्क"],
+      about: "एडवोकेट ऑगस्टिन एन ख्रिस्ती वडोदरा, गुजरात में प्रैक्टिस करते हैं। नामांकन: G/8754/2026, 25 अक्टूबर 2026 को नामांकित। उन्हें कानूनी, कर, वित्त और औद्योगिक कार्यों में दो वर्ष का व्यावहारिक अनुभव है। अधिक जानकारी के लिए परिचय पृष्ठ देखें।",
+      services: "वेबसाइट इन क्षेत्रों को कवर करती है: सीमा शुल्क और विदेश व्यापार, मुक्त व्यापार समझौते, कंपनी कानून, बौद्धिक संपदा, और औद्योगिक एवं श्रम कानून। प्रत्येक का विवरण सेवा पृष्ठ पर है।",
+      blogsIntro: "वेबसाइट की ये पोस्ट काम आ सकती हैं:",
+      noPost: "इस विषय पर मुझे कोई पोस्ट नहीं मिली। सभी पोस्ट ब्लॉग पृष्ठ पर देख सकते हैं।",
+      updatesIntro: "वेबसाइट पर ताज़ा अधिसूचनाएँ:",
+      libIntro: "वेबसाइट पर उपलब्ध पठन सामग्री और अधिनियम:",
+      legal: "मैं कानूनी सलाह या किसी विशेष मामले पर राय नहीं दे सकता। मैं केवल इस वेबसाइट की सामान्य जानकारी की ओर इशारा कर सकता हूँ। यदि आप कोई विषय एडवोकेट ऑगस्टिन के सामने रखना चाहें, तो यह पूरी तरह आपकी अपनी इच्छा है, और आप नीचे के विकल्प उपयोग कर सकते हैं।",
+      hire: "बार काउंसिल ऑफ इंडिया के नियमों के अनुसार वकील वेबसाइट के माध्यम से विज्ञापन या काम का आग्रह नहीं कर सकता, इसलिए मैं किसी को नियुक्त करने की सलाह या निमंत्रण नहीं दे सकता। यदि आप स्वयं एडवोकेट ऑगस्टिन से संपर्क करना चाहें, तो विकल्प नीचे हैं।",
+      contact: "यदि आप स्वयं एडवोकेट ऑगस्टिन को लिखना चाहें, तो इन विकल्पों का उपयोग कर सकते हैं। संदेश भेजने से वकील-मुवक्किल संबंध नहीं बनता।",
+      disclaimer: "यह वेबसाइट केवल जानकारी के लिए है। यह विज्ञापन या काम का आग्रह नहीं है, और इस पर कुछ भी कानूनी सलाह नहीं है। पूरी अस्वीकरण सूचना वेबसाइट में प्रवेश करते समय दिखाई जाती है।",
+      lang: "पृष्ठ के ऊपर के बटन से आप अंग्रेज़ी और हिंदी के बीच बदल सकते हैं।",
+      thanks: "आपका स्वागत है। इस वेबसाइट के बारे में कुछ और पूछ सकते हैं।",
+      fallback: "मैं समझ नहीं पाया। ऊपर के बटन आज़मा सकते हैं, या सीमा शुल्क, MOOWR, FTA, कंपनी कानून, बौद्धिक संपदा, श्रम कानून, अधिसूचनाएँ या पठन सामग्री के बारे में पूछ सकते हैं। कोई विशेष बात हो तो आप एडवोकेट ऑगस्टिन से सीधे संपर्क कर सकते हैं।",
+      more: "वेबसाइट पर और जानकारी",
+      wa: "व्हाट्सऐप", mail: "ईमेल", call: "कॉल",
+      waText: "नमस्ते एडवोकेट ऑगस्टिन, मैंने आपकी वेबसाइट देखी है और मेरा एक प्रश्न है।",
+      mailSub: "वेबसाइट आगंतुक का प्रश्न"
+    }
+  };
+  function tx() { return T[lang()]; }
+
+  /* ---------- search over posts ---------- */
+  var STOP = ("the a an and or of to in on for is are was were be by with at as it this that from what how why when who which can i you my me we our your do does did about tell please show give " +
+    "hai hain ka ki ke ko se me mein par aur kya kaise").split(" ");
+  var ALIAS = {
+    moowr: "moowr manufacture warehouse", warehouse: "warehouse moowr bonded", warehousing: "warehouse",
+    fta: "fta agreement origin", origin: "origin fta",
+    epcg: "epcg export promotion capital", emi: "emi", dgft: "dgft", cbic: "cbic",
+    trademark: "trade mark trademark", trademarks: "trade mark trademark", copyright: "copyright", patent: "patent", patents: "patent",
+    labour: "labour labor wages industrial code", labor: "labour labor wages industrial code", wages: "wages code",
+    posh: "posh harassment", company: "company companies act", llp: "llp", customs: "customs", duty: "duty customs",
+    antidumping: "anti-dumping dumping", dumping: "anti-dumping dumping", valuation: "valuation", tariff: "tariff",
+    advance: "advance ruling", ruling: "ruling", epr: "epr extended producer", bis: "bis standards"
+  };
+  function tokens(q) {
+    var raw = q.toLowerCase().replace(/[^a-z0-9\u0900-\u097f\s\-]/g, " ").split(/\s+/);
+    var out = [];
+    raw.forEach(function (w) {
+      if (!w || w.length < 3 && !ALIAS[w]) return;
+      if (STOP.indexOf(w) > -1) return;
+      out.push(w);
+      if (ALIAS[w]) ALIAS[w].split(" ").forEach(function (a) { if (out.indexOf(a) < 0) out.push(a); });
+    });
+    return out;
+  }
+  function searchPosts(q) {
+    var tk = tokens(q);
+    if (!tk.length) return [];
+    var res = [];
+    (data.posts || []).filter(isLive).forEach(function (p) {
+      var title = (p.title || "").toLowerCase(), ex = (p.excerpt || "").toLowerCase(),
+          body = (p.body || "").toLowerCase(), cat = (p.cat || "").toLowerCase(), sc = 0;
+      tk.forEach(function (w) {
+        if (title.indexOf(w) > -1) sc += 4;
+        if (ex.indexOf(w) > -1) sc += 2;
+        if (cat.indexOf(w) > -1) sc += 1;
+        if (body.indexOf(w) > -1) sc += 1;
+      });
+      if (sc >= 4) res.push({ p: p, s: sc });
+    });
+    res.sort(function (a, b) { return b.s - a.s || ((b.p.date || "") > (a.p.date || "") ? 1 : -1); });
+    return res.slice(0, 3).map(function (x) { return x.p; });
+  }
+
+  /* ---------- UI ---------- */
+  var btn, panel, msgs, chips, input, opened = false, started = false, lastUser = "";
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  function scroll() { msgs.scrollTop = msgs.scrollHeight; }
+  function bubble(text, who) {
+    var b = el("div", "b " + who, text);
+    msgs.appendChild(b); scroll(); return b;
+  }
+  function note(text) { msgs.appendChild(el("div", "note", text)); scroll(); }
+  function link(parent, href, text) {
+    var a = el("a", "l", text); a.href = href;
+    if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+    else a.addEventListener("click", function () { if (window.innerWidth < 700) close(); });
+    parent.appendChild(a);
+  }
+  function phone() { return (data.contact && data.contact.phone) || DEFAULT_PHONE; }
+  function email() { return (data.contact && data.contact.email) || DEFAULT_EMAIL; }
+  function digits() {
+    var d = String(phone()).replace(/\D/g, "");
+    if (d.length === 10) d = "91" + d;
+    return d;
+  }
+  function contactActions(b) {
+    var t = tx(), q = lastUser ? (t.waText + "\n\n" + lastUser) : t.waText;
+    var acts = el("div", "acts");
+    var wa = el("a", "wa", t.wa); wa.href = "https://wa.me/" + digits() + "?text=" + encodeURIComponent(q);
+    wa.target = "_blank"; wa.rel = "noopener noreferrer";
+    var em = el("a", "", t.mail);
+    em.href = "mailto:" + email() + "?subject=" + encodeURIComponent(t.mailSub) + "&body=" + encodeURIComponent(q);
+    var cl = el("a", "", t.call); cl.href = "tel:+" + digits();
+    acts.appendChild(wa); acts.appendChild(em); acts.appendChild(cl);
+    b.appendChild(acts);
+  }
+  function reply(build, withContact) {
+    var dots = el("div", "b bot");
+    var d = el("span", "akd"); d.innerHTML = "<i></i><i></i><i></i>";
+    dots.appendChild(d); msgs.appendChild(dots); scroll();
+    setTimeout(function () {
+      msgs.removeChild(dots);
+      var b = el("div", "b bot");
+      build(b);
+      if (withContact) contactActions(b);
+      msgs.appendChild(b); scroll();
+    }, 450);
+  }
+  function text(b, s) { b.appendChild(document.createTextNode(s)); }
+
+  /* ---------- intents ---------- */
+  function answer(q) {
+    var t = tx(), s = q.toLowerCase().trim();
+    if (/^(hi|hello|hey|namaste|namaskar|good (morning|afternoon|evening))\b|नमस्ते|नमस्कार/.test(s))
+      return reply(function (b) { text(b, t.hello); });
+    if (/\b(thanks|thank you|thx)\b|धन्यवाद|शुक्रिया/.test(s))
+      return reply(function (b) { text(b, t.thanks); });
+    if (/\b(contact|reach|whatsapp|call|phone|number|email|mail|talk to|speak to|meet|appointment)\b|संपर्क|व्हाट्सऐप|फ़ोन|फोन|ईमेल/.test(s))
+      return reply(function (b) { text(b, t.contact); }, true);
+    if (/\b(hire|engage|appoint|fees?|charges?|cost|price|take my case|represent|lawyer for|need a lawyer|need an advocate|retain)\b|फीस|शुल्क|वकील चाहिए|नियुक्त/.test(s))
+      return reply(function (b) { text(b, t.hire); }, true);
+    if (/\b(disclaimer|solicit|advertis|bar council|rule 36)\b|अस्वीकरण|बार काउंसिल/.test(s))
+      return reply(function (b) { text(b, t.disclaimer); });
+    if (/\b(hindi|english|language)\b|हिंदी|हिन्दी|अंग्रेज़ी|भाषा/.test(s))
+      return reply(function (b) { text(b, t.lang); });
+    if (/\b(who|about|augustin|khristi|experience|enrol|enroll|qualification|background|vadodara|baroda)\b|परिचय|अनुभव|नामांकन|वडोदरा/.test(s))
+      return reply(function (b) { text(b, t.about); link(b, "#about", t.more); });
+    if (/\b(notification|notifications|circular|circulars|updates?|latest|new rules?)\b|अधिसूचना|परिपत्र/.test(s))
+      return reply(function (b) {
+        text(b, t.updatesIntro);
+        (data.updates || []).filter(isLive).sort(function (a, c) { return (c.date || "") > (a.date || "") ? 1 : -1; })
+          .slice(0, 4).forEach(function (u) { link(b, "#updates", u.title); });
+      });
+    if (/\b(reading|bare acts?|library|act book|download|pdf|statute)\b|पठन|अधिनियम/.test(s))
+      return reply(function (b) {
+        text(b, t.libIntro);
+        (data.library || []).slice(0, 4).forEach(function (l) { link(b, l.url, l.title); });
+        link(b, "#library", t.more);
+      });
+    if (/\b(blog|blogs|post|posts|articles?|topics?)\b|ब्लॉग|लेख/.test(s))
+      return reply(function (b) {
+        text(b, t.blogsIntro);
+        (data.posts || []).filter(isLive).sort(function (a, c) {
+          return (b2(c) - b2(a)) || ((c.date || "") > (a.date || "") ? 1 : -1);
+        }).slice(0, 4).forEach(function (p) { link(b, "#post-" + p.id, p.title); });
+        link(b, "#blogs", t.more);
+      });
+    if (/\b(services?|areas? of (work|practice)|practice areas?|what do you (do|handle)|what does (he|augustin) do|help with)\b|क्षेत्र|सेवा|कार्य/.test(s))
+      return reply(function (b) { text(b, t.services); link(b, "#services", t.more); });
+
+    var hits = searchPosts(q);
+    var legalish = /\b(should i|can i|am i|my case|my matter|dispute|notice|court|fir|arrest|sue|legal advice|opinion|penalty|prosecut|summons|recover|divorce|custody|property)\b|मेरा मामला|नोटिस|कोर्ट/.test(s);
+    if (legalish) {
+      return reply(function (b) {
+        text(b, t.legal);
+        if (hits.length) { text(b, "\n\n" + t.blogsIntro); hits.forEach(function (p) { link(b, "#post-" + p.id, p.title); }); }
+      }, true);
+    }
+    if (hits.length) {
+      return reply(function (b) {
+        text(b, t.blogsIntro);
+        hits.forEach(function (p) { link(b, "#post-" + p.id, p.title); });
+      });
+    }
+    var servHit = /\b(customs|fta|moowr|epcg|company|llp|trademark|trade mark|patent|copyright|labour|labor|wages|import|export|dgft|cbic|gst)\b/.test(s);
+    if (servHit) return reply(function (b) { text(b, t.noPost); link(b, "#blogs", t.more); text(b, "\n"); link(b, "#services", t.services.split(".")[0] + "."); });
+    return reply(function (b) { text(b, t.fallback); }, true);
+  }
+  function b2(p) { return p.pin ? 1 : 0; }
+
+  function send(v) {
+    v = (v || "").trim();
+    if (!v) return;
+    lastUser = v;
+    bubble(v, "me");
+    input.value = "";
+    answer(v);
+  }
+
+  function renderChips() {
+    var t = tx(); chips.innerHTML = "";
+    var qs = ["areas", "notifications", "blog", "reading", "contact"];
+    t.chips.forEach(function (c, i) {
+      var b = el("button", "", c); b.type = "button";
+      b.addEventListener("click", function () {
+        bubble(c, "me");
+        if (i === 4) lastUser = "";
+        answer(qs[i] === "areas" ? "areas of work" : qs[i] === "notifications" ? "latest notifications" : qs[i] === "blog" ? "blog topics" : qs[i] === "reading" ? "reading material" : "contact");
+      });
+      chips.appendChild(b);
+    });
+  }
+  function applyLang() {
+    var t = tx();
+    panel.querySelector(".akh b").textContent = t.title;
+    panel.querySelector(".akh small").textContent = t.sub;
+    input.placeholder = t.ph; input.setAttribute("aria-label", t.ph);
+    panel.querySelector(".akf button").textContent = t.send;
+    btn.setAttribute("aria-label", t.tip);
+    btn.querySelector(".tip").textContent = t.tip;
+    renderChips();
+  }
+  function start() {
+    if (started) return; started = true;
+    var t = tx();
+    bubble(t.hello, "bot");
+    note(t.rule);
+  }
+  function open() {
+    opened = true; panel.classList.add("open"); btn.classList.remove("hint");
+    btn.setAttribute("aria-expanded", "true");
+    applyLang(); start();
+    setTimeout(function () { try { input.focus(); } catch (e) {} }, 50);
+  }
+  function close() {
+    opened = false; panel.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    try { btn.focus(); } catch (e) {}
+  }
+
+  function build() {
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    btn = el("button", "akb"); btn.type = "button";
+    btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-expanded", "false");
+    btn.appendChild(avatarEl()); btn.appendChild(el("span", "dot")); btn.appendChild(el("span", "tip", ""));
+    panel = el("div", "akp"); panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Website assistant");
+    var head = el("div", "akh"); head.appendChild(avatarEl());
+    var ttl = el("div"); ttl.appendChild(el("b", "", "")); ttl.appendChild(el("small", "", ""));
+    head.appendChild(ttl);
+    var x = el("button", "", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.addEventListener("click", close);
+    head.appendChild(x);
+    msgs = el("div", "akm"); msgs.setAttribute("aria-live", "polite");
+    chips = el("div", "akc");
+    var form = el("form", "akf"); input = el("input"); input.type = "text"; input.maxLength = 300; input.autocomplete = "off";
+    var sb = el("button", "", ""); sb.type = "submit"; form.appendChild(input); form.appendChild(sb);
+    form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
+    panel.appendChild(head); panel.appendChild(msgs); panel.appendChild(chips); panel.appendChild(form);
+    document.body.appendChild(btn); document.body.appendChild(panel);
+    btn.addEventListener("click", function () { opened ? close() : open(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && opened) close(); });
+    applyLang();
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".lang-toggle");
+      if (b) setTimeout(function () { applyLang(); }, 60);
+    });
+    setTimeout(function () { if (!opened) { btn.classList.add("hint"); setTimeout(function () { btn.classList.remove("hint"); }, 5000); } }, 4000);
+  }
+
+  function init() { loadData(); build(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
