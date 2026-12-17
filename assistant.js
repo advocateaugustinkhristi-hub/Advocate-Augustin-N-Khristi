@@ -42,15 +42,13 @@
 
   /* ---------- styles ---------- */
   var css = [
-    ".akb{position:fixed;right:16px;bottom:88px;z-index:450;width:56px;height:56px;border-radius:50%;padding:0;border:2px solid #fff;background:#0f2a4a;box-shadow:0 6px 20px rgba(15,42,74,.35);cursor:pointer;overflow:visible;transition:transform .2s}",
+    ".akb{position:fixed;right:14px;bottom:78px;z-index:450;width:84px;padding:0;border:0;background:none;cursor:pointer;overflow:visible;transition:transform .2s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}",
     ".akb:hover{transform:scale(1.06)}",
     ".akb:focus-visible{outline:3px solid #1d4e89;outline-offset:3px}",
-    ".akb .av{width:100%;height:100%;border-radius:50%;overflow:hidden;display:block}",
-    ".akb .av img,.akb .av svg{width:100%;height:100%;object-fit:cover;display:block}",
-    ".akb .dot{position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:#2fb36b;border:2px solid #fff}",
-    ".akb .tip{position:absolute;right:66px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:#0f2a4a;font:600 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s}",
+    ".akb .full{width:100%;height:auto;display:block}",
+            ".akb .tip{position:absolute;right:92px;top:14%;white-space:nowrap;background:#fff;color:#0f2a4a;font:600 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .25s}",
     ".akb.hint .tip{opacity:1}",
-    ".akp{position:fixed;right:16px;bottom:154px;z-index:451;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 180px));display:none;flex-direction:column;background:#fff;color:#16222f;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
+    ".akp{position:fixed;right:16px;bottom:206px;z-index:451;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 230px));display:none;flex-direction:column;background:#fff;color:#16222f;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
     ".akp.open{display:flex}",
     ".akh{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f2a4a;color:#fff}",
     ".akh .av{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;border:2px solid rgba(255,255,255,.7)}",
@@ -74,7 +72,7 @@
     ".akf button{border:0;border-radius:999px;background:#0f2a4a;color:#fff;padding:0 16px;font-weight:600;cursor:pointer}",
     ".akd{display:inline-flex;gap:4px}.akd i{width:6px;height:6px;border-radius:50%;background:#8aa0b8;animation:akd 1s infinite}.akd i:nth-child(2){animation-delay:.15s}.akd i:nth-child(3){animation-delay:.3s}",
     "@keyframes akd{0%,60%,100%{opacity:.3}30%{opacity:1}}",
-    "@media (max-width:520px){.akb{bottom:80px;right:12px;width:52px;height:52px}.akp{right:12px;bottom:142px;height:min(480px,calc(100vh - 160px))}}",
+    "@media (max-width:520px){.akb{bottom:74px;right:10px;width:70px}.akp{right:12px;bottom:178px;height:min(480px,calc(100vh - 200px))}}",
     "@media print{.akb,.akp{display:none!important}}"
   ].join("\n");
 
@@ -87,7 +85,7 @@
     var img = new Image();
     img.alt = "";
     img.onerror = function () { wrap.innerHTML = fallbackSvg; };
-    img.src = "avatar.svg?v=4";
+    img.src = "avatar-head.jpg?v=5";
     wrap.appendChild(img);
     return wrap;
   }
@@ -361,7 +359,7 @@
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     btn = el("button", "akb"); btn.type = "button";
     btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-expanded", "false");
-    btn.appendChild(avatarEl()); btn.appendChild(el("span", "dot")); btn.appendChild(el("span", "tip", ""));
+    var fi = new Image(); fi.className = "full"; fi.alt = ""; fi.src = "avatar-full.png?v=5"; btn.appendChild(fi); btn.appendChild(el("span", "tip", ""));
     panel = el("div", "akp"); panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Website assistant");
     var head = el("div", "akh"); head.appendChild(avatarEl());
     var ttl = el("div"); ttl.appendChild(el("b", "", "")); ttl.appendChild(el("small", "", ""));
