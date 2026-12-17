@@ -87,7 +87,7 @@
     var img = new Image();
     img.alt = "";
     img.onerror = function () { wrap.innerHTML = fallbackSvg; };
-    img.src = "avatar.jpg";
+    img.src = "avatar.jpg?v=3";
     wrap.appendChild(img);
     return wrap;
   }
