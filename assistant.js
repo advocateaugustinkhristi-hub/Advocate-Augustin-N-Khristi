@@ -2,7 +2,7 @@
    It is NOT an AI model and NOT Advocate Augustin. It answers from the
    pages, posts, notifications and reading material of this website, gives
    general information only, and offers direct contact options.
-   Avatar picture: avatar.svg (a cartoon drawing) next to index.html. */
+   Avatar picture: avatar.jpg (a cartoon picture) next to index.html. */
 (function () {
   "use strict";
   if (window.__akAssistant) return;
@@ -87,7 +87,7 @@
     var img = new Image();
     img.alt = "";
     img.onerror = function () { wrap.innerHTML = fallbackSvg; };
-    img.src = "avatar.svg";
+    img.src = "avatar.jpg";
     wrap.appendChild(img);
     return wrap;
   }
