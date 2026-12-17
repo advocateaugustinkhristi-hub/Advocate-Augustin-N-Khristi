@@ -2,7 +2,7 @@
    It is NOT an AI model and NOT Advocate Augustin. It answers from the
    pages, posts, notifications and reading material of this website, gives
    general information only, and offers direct contact options.
-   Avatar picture: put the file avatar.jpg next to index.html. */
+   Avatar picture: avatar.svg (a cartoon drawing) next to index.html. */
 (function () {
   "use strict";
   if (window.__akAssistant) return;
@@ -87,7 +87,7 @@
     var img = new Image();
     img.alt = "";
     img.onerror = function () { wrap.innerHTML = fallbackSvg; };
-    img.src = "avatar.jpg";
+    img.src = "avatar.svg";
     wrap.appendChild(img);
     return wrap;
   }
@@ -95,7 +95,7 @@
   /* ---------- text (English + Hindi) ---------- */
   var T = {
     en: {
-      title: "Ask here",
+      title: "Virtual assistant",
       sub: "Automated assistant, not Advocate Augustin",
       tip: "Questions? Ask here",
       ph: "Type your question",
