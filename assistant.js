@@ -65,6 +65,14 @@
     ".akm .me{background:#1d4e89;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}",
     ".akm .note{align-self:center;font-size:11.5px;color:#5b6b7c;text-align:center;padding:2px 8px}",
     ".akm a.l{display:block;margin-top:6px;color:#1d4e89;font-weight:600;text-decoration:underline}",
+    ".akm .card{white-space:normal}",
+    ".akm .card h4{margin:0 0 4px;font-size:15px;color:#0f2a4a}",
+    ".akm .card h5{margin:10px 0 2px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#1d4e89}",
+    ".akm .card ul{margin:2px 0 0;padding-left:18px}.akm .card li{margin:2px 0}",
+    ".akm .card p{margin:0}.akm .card .gn{margin-top:10px;font-size:12px;color:#5b6b7c}",
+    ".akm .ch{display:inline-block;margin:4px 6px 0 0;padding:7px 11px;border-radius:999px;border:1px solid #b9c9dc;background:#fff;color:#0f2a4a;font:600 13px/1.2 inherit;cursor:pointer;text-align:left}",
+    ".akm .ch:hover{background:#e8f0fa}.akm .ch.pri{background:#0f2a4a;color:#fff;border-color:#0f2a4a}",
+    ".akm .gh{display:block;margin:8px 0 0;font-size:12px;font-weight:700;color:#1d4e89}",
     ".akm .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}",
     ".akm .acts a{display:inline-block;padding:8px 12px;border-radius:999px;background:#1d4e89;color:#fff;font-weight:600;font-size:13.5px;text-decoration:none}",
     ".akm .acts a.wa{background:#1f9d57}",
@@ -105,7 +113,8 @@
       send: "Send",
       hello: "Hello, I am the automated assistant of this website. I can point you to the information on these pages: areas of work, blog posts, notifications and reading material.",
       rule: "I am not a lawyer and not Advocate Augustin. My replies are general information, not legal advice, and no advocate-client relationship is created by chatting with me.",
-      chips: ["Areas of work", "Latest notifications", "Blog topics", "Reading material", "Ask Augustin directly"],
+      chips: ["Services and schemes", "Latest notifications", "Blog topics", "Reading material", "Ask Augustin directly"],
+      gChoose: "Choose a service:", gTopic: "Choose a topic:", gWhat: "What it is", gLegal: "Legal basis", gRead: "Read the full note", gBack: "Back", gHome: "All services", gNote: "General information, not legal advice. Please check the current law and notification before acting.", gEng: "",
       about: "Advocate Augustin N Khristi practises in Vadodara, Gujarat. Enrolment: G/8754/2026, enrolled on 25 October 2026. He has two years of practical experience across legal, tax, finance and industrial work, including customs matters for industrial clients. The About page has more.",
       services: "The website covers these areas: customs and foreign trade, Free Trade Agreements, company law, intellectual property, and industrial and labour laws. Open the Services page for the detail on each.",
       blogsIntro: "These posts on the website may help:",
@@ -133,7 +142,8 @@
       send: "भेजें",
       hello: "नमस्ते, मैं इस वेबसाइट का स्वचालित सहायक हूँ। मैं इन पृष्ठों की जानकारी बता सकता हूँ: कार्य क्षेत्र, ब्लॉग, अधिसूचनाएँ और पठन सामग्री।",
       rule: "मैं वकील नहीं हूँ और न ही एडवोकेट ऑगस्टिन हूँ। मेरे उत्तर सामान्य जानकारी हैं, कानूनी सलाह नहीं, और मुझसे बात करने से वकील-मुवक्किल संबंध नहीं बनता।",
-      chips: ["कार्य क्षेत्र", "ताज़ा अधिसूचनाएँ", "ब्लॉग विषय", "पठन सामग्री", "ऑगस्टिन से सीधे पूछें"],
+      chips: ["सेवाएँ और योजनाएँ", "ताज़ा अधिसूचनाएँ", "ब्लॉग विषय", "पठन सामग्री", "ऑगस्टिन से सीधे पूछें"],
+      gChoose: "एक सेवा चुनें:", gTopic: "एक विषय चुनें:", gWhat: "यह क्या है", gLegal: "कानूनी आधार", gRead: "पूरा नोट पढ़ें", gBack: "वापस", gHome: "सभी सेवाएँ", gNote: "यह सामान्य जानकारी है, कानूनी सलाह नहीं। कार्य करने से पहले वर्तमान कानून और अधिसूचना देखें।", gEng: "विवरण अंग्रेज़ी में हैं।",
       about: "एडवोकेट ऑगस्टिन एन ख्रिस्ती वडोदरा, गुजरात में प्रैक्टिस करते हैं। नामांकन: G/8754/2026, 25 अक्टूबर 2026 को नामांकित। उन्हें कानूनी, कर, वित्त और औद्योगिक कार्यों में दो वर्ष का व्यावहारिक अनुभव है। अधिक जानकारी के लिए परिचय पृष्ठ देखें।",
       services: "वेबसाइट इन क्षेत्रों को कवर करती है: सीमा शुल्क और विदेश व्यापार, मुक्त व्यापार समझौते, कंपनी कानून, बौद्धिक संपदा, और औद्योगिक एवं श्रम कानून। प्रत्येक का विवरण सेवा पृष्ठ पर है।",
       blogsIntro: "वेबसाइट की ये पोस्ट काम आ सकती हैं:",
@@ -289,7 +299,7 @@
         link(b, "#blogs", t.more);
       });
     if (/\b(services?|areas? of (work|practice)|practice areas?|what do you (do|handle)|what does (he|augustin) do|help with)\b|क्षेत्र|सेवा|कार्य/.test(s))
-      return reply(function (b) { text(b, t.services); link(b, "#services", t.more); });
+      return guideHome();
 
     var hits = searchPosts(q);
     var legalish = /\b(should i|can i|am i|my case|my matter|dispute|notice|court|fir|arrest|sue|legal advice|opinion|penalty|prosecut|summons|recover|divorce|custody|property)\b|मेरा मामला|नोटिस|कोर्ट/.test(s);
@@ -320,16 +330,80 @@
     answer(v);
   }
 
+  /* ---------- guided services menu ---------- */
+  var LIB = {
+    "Code on Wages, 2019": "reading/code-on-wages-2019.pdf",
+    "Industrial Relations Code, 2020": "reading/industrial-relations-code-2020.pdf",
+    "Code on Social Security, 2020": "reading/code-on-social-security-2020.pdf",
+    "OSH Code, 2020": "reading/osh-code-2020-bill-122.pdf",
+    "Factories Act, 1948": "reading/factories-act-1948.pdf",
+    "POSH Act, 2013": "reading/posh-act-2013.pdf",
+    "Water Act, 1974": "reading/water-act-1974.pdf"
+  };
+  function G() { return window.AK_GUIDE || []; }
+  function pickBtn(parent, label, fn, cls) {
+    var b = el("button", "ch" + (cls ? " " + cls : ""), label); b.type = "button";
+    b.addEventListener("click", function () { bubble(label, "me"); fn(); });
+    parent.appendChild(b); return b;
+  }
+  function guideHome() {
+    var t = tx();
+    reply(function (b) {
+      b.className = "b bot card";
+      text(b, t.gChoose);
+      var w = el("div"); b.appendChild(w);
+      G().forEach(function (c) { pickBtn(w, c.label, function () { guideCat(c); }); });
+      if (t.gEng) b.appendChild(el("div", "gn", t.gEng));
+    });
+  }
+  function guideCat(c) {
+    var t = tx();
+    reply(function (b) {
+      b.className = "b bot card";
+      text(b, t.gTopic);
+      var w = el("div"); b.appendChild(w);
+      if (c.groups.length === 1) {
+        c.groups[0].items.forEach(function (it) { pickBtn(w, it[0], function () { guideItem(c, c.groups[0], it); }); });
+      } else {
+        c.groups.forEach(function (g) {
+          w.appendChild(el("span", "gh", g.t));
+          g.items.forEach(function (it) { pickBtn(w, it[0], function () { guideItem(c, g, it); }); });
+        });
+      }
+      pickBtn(w, "\u2190 " + t.gHome, guideHome, "pri");
+    });
+  }
+  function guideItem(c, g, it) {
+    var t = tx();
+    reply(function (b) {
+      b.className = "b bot card";
+      b.appendChild(el("h4", "", it[0]));
+      b.appendChild(el("p", "", it[1]));
+      b.appendChild(el("h5", "", it[5] || "Benefits"));
+      var u1 = el("ul"); it[2].forEach(function (x) { u1.appendChild(el("li", "", x)); }); b.appendChild(u1);
+      b.appendChild(el("h5", "", t.gLegal));
+      var u2 = el("ul"); it[3].forEach(function (x) { u2.appendChild(el("li", "", x)); }); b.appendChild(u2);
+      var href = it[4] ? "#post-" + it[4] : (LIB[it[0]] || "");
+      if (href) link(b, href, t.gRead);
+      b.appendChild(el("div", "gn", t.gNote));
+      var w = el("div"); b.appendChild(w);
+      pickBtn(w, "\u2190 " + c.label, function () { guideCat(c); }, "pri");
+      pickBtn(w, t.gHome, guideHome);
+    }, true);
+  }
+
   function renderChips() {
     var t = tx(); chips.innerHTML = "";
-    var qs = ["areas", "notifications", "blog", "reading", "contact"];
+    var acts = [
+      function () { guideHome(); },
+      function () { answer("latest notifications"); },
+      function () { answer("blog topics"); },
+      function () { answer("reading material"); },
+      function () { lastUser = ""; answer("contact"); }
+    ];
     t.chips.forEach(function (c, i) {
       var b = el("button", "", c); b.type = "button";
-      b.addEventListener("click", function () {
-        bubble(c, "me");
-        if (i === 4) lastUser = "";
-        answer(qs[i] === "areas" ? "areas of work" : qs[i] === "notifications" ? "latest notifications" : qs[i] === "blog" ? "blog topics" : qs[i] === "reading" ? "reading material" : "contact");
-      });
+      b.addEventListener("click", function () { bubble(c, "me"); acts[i](); });
       chips.appendChild(b);
     });
   }
