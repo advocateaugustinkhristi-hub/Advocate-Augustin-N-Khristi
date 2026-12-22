@@ -54,11 +54,12 @@
     ".akx a.alt{background:#1d4e89}",
     ".akp{position:fixed;right:16px;bottom:206px;z-index:451;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 230px));display:none;flex-direction:column;background:#fff;color:#16222f;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
     ".akp.open{display:flex}",
+    ".akp.akbig{width:min(520px,calc(100vw - 24px));height:min(640px,calc(100vh - 40px));bottom:20px}",
     ".akh{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f2a4a;color:#fff}",
     ".akh .av{width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;border:2px solid rgba(255,255,255,.7)}",
     ".akh .av img,.akh .av svg{width:100%;height:100%;object-fit:cover;display:block}",
     ".akh b{display:block;font-size:15px}.akh small{display:block;font-size:11.5px;opacity:.85;line-height:1.3}",
-    ".akh button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}",
+    ".akh .akmx{margin-left:auto;font-size:18px}.akh .akmx+button{margin-left:0}.akh button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px 8px}",
     ".akm{flex:1;overflow:auto;padding:12px;background:#f3f6fa;display:flex;flex-direction:column;gap:8px}",
     ".akm .b{max-width:88%;padding:9px 12px;border-radius:14px;word-wrap:break-word;white-space:pre-wrap}",
     ".akm .bot{background:#fff;border:1px solid #dfe6ee;align-self:flex-start;border-bottom-left-radius:4px}",
@@ -85,7 +86,7 @@
     ".akf button{border:0;border-radius:999px;background:#0f2a4a;color:#fff;padding:0 16px;font-weight:600;cursor:pointer}",
     ".akd{display:inline-flex;gap:4px}.akd i{width:6px;height:6px;border-radius:50%;background:#8aa0b8;animation:akd 1s infinite}.akd i:nth-child(2){animation-delay:.15s}.akd i:nth-child(3){animation-delay:.3s}",
     "@keyframes akd{0%,60%,100%{opacity:.3}30%{opacity:1}}",
-    "@media (max-width:520px){.akb{bottom:74px;right:10px;width:70px}.akp{right:12px;bottom:178px;height:min(480px,calc(100vh - 200px))}}",
+    "@media (max-width:520px){.akp.akbig{right:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100vh - 90px)}.akb{bottom:74px;right:10px;width:70px}.akp{right:12px;bottom:178px;height:min(480px,calc(100vh - 200px))}}",
     "@media print{.akb,.akp{display:none!important}}"
   ].join("\n");
 
@@ -110,6 +111,7 @@
       sub: "Automated assistant, not Advocate Augustin",
       tip: "Ask Augustin",
       askbar: "Other query?",
+      big: ["Make bigger", "Make smaller"],
       ph: "Type your question",
       send: "Send",
       hello: "Hello, I am the automated assistant of this website. I can point you to the information on these pages: areas of work, blog posts, notifications and reading material.",
@@ -139,6 +141,7 @@
       sub: "स्वचालित सहायक, एडवोकेट ऑगस्टिन नहीं",
       tip: "ऑगस्टिन से पूछें",
       askbar: "अन्य प्रश्न?",
+      big: ["बड़ा करें", "छोटा करें"],
       ph: "अपना प्रश्न लिखें",
       send: "भेजें",
       hello: "नमस्ते, मैं इस वेबसाइट का स्वचालित सहायक हूँ। मैं इन पृष्ठों की जानकारी बता सकता हूँ: कार्य क्षेत्र, ब्लॉग, अधिसूचनाएँ और पठन सामग्री।",
@@ -425,6 +428,7 @@
   function applyLang() {
     var t = tx();
     updateAsk();
+    if (panel._setBig) panel._setBig(panel.classList.contains("akbig"));
     panel.querySelector(".akh b").textContent = t.title;
     panel.querySelector(".akh small").textContent = t.sub;
     input.placeholder = t.ph; input.setAttribute("aria-label", t.ph);
@@ -460,6 +464,10 @@
     var head = el("div", "akh"); head.appendChild(avatarEl());
     var ttl = el("div"); ttl.appendChild(el("b", "", "")); ttl.appendChild(el("small", "", ""));
     head.appendChild(ttl);
+    var mx = el("button", "akmx", "\u2922"); mx.type = "button";
+    function setBig(on) { panel.classList.toggle("akbig", on); mx.textContent = on ? "\u2921" : "\u2922"; var l = tx().big; mx.setAttribute("aria-label", on ? l[1] : l[0]); mx.title = on ? l[1] : l[0]; }
+    mx.addEventListener("click", function () { setBig(!panel.classList.contains("akbig")); msgs.scrollTop = msgs.scrollHeight; });
+    head.appendChild(mx); panel._setBig = setBig;
     var x = el("button", "", "\u00d7"); x.type = "button"; x.setAttribute("aria-label", "Close"); x.addEventListener("click", close);
     head.appendChild(x);
     msgs = el("div", "akm"); msgs.setAttribute("aria-live", "polite");
