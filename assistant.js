@@ -50,7 +50,7 @@
     ".akb .tip:after{content:'';position:absolute;right:-5px;top:50%;margin-top:-5px;border:5px solid transparent;border-right:0;border-left-color:#1f9d57}",
     ".akx{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#e7f6ee;border-top:1px solid #cfe9db;font-size:13px;color:#14532d}",
     ".akx b{font-weight:700;margin-right:2px}",
-    ".akx a{display:inline-block;padding:6px 11px;border-radius:999px;background:#1f9d57;color:#fff;font-weight:600;font-size:12.5px;text-decoration:none}",
+    ".akx a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#1f9d57;color:#fff;text-decoration:none}",
     ".akx a.alt{background:#1d4e89}",
     ".akp{position:fixed;right:16px;bottom:206px;z-index:451;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 230px));display:none;flex-direction:column;background:#fff;color:#16222f;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}",
     ".akp.open{display:flex}",
@@ -74,8 +74,9 @@
     ".akm .ch:hover{background:#e8f0fa}.akm .ch.pri{background:#0f2a4a;color:#fff;border-color:#0f2a4a}",
     ".akm .gh{display:block;margin:8px 0 0;font-size:12px;font-weight:700;color:#1d4e89}",
     ".akm .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}",
-    ".akm .acts a{display:inline-block;padding:8px 12px;border-radius:999px;background:#1d4e89;color:#fff;font-weight:600;font-size:13.5px;text-decoration:none}",
+    ".akm .acts a{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#1d4e89;color:#fff;text-decoration:none}",
     ".akm .acts a.wa{background:#1f9d57}",
+    ".akm .acts a,.akx a{padding:0!important;box-sizing:border-box}.akm .acts a svg,.akx a svg{width:22px;height:22px;flex:none}",
     ".akc{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0;background:#f3f6fa}",
     ".akc button{border:1px solid #b9c9dc;background:#fff;color:#0f2a4a;border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer}",
     ".akc button:hover{background:#e8f0fa}",
@@ -108,12 +109,12 @@
       title: "Virtual assistant",
       sub: "Automated assistant, not Advocate Augustin",
       tip: "Ask Augustin",
-      askbar: "Ask Augustin directly:",
+      askbar: "Other query?",
       ph: "Type your question",
       send: "Send",
       hello: "Hello, I am the automated assistant of this website. I can point you to the information on these pages: areas of work, blog posts, notifications and reading material.",
       rule: "I am not a lawyer and not Advocate Augustin. My replies are general information, not legal advice, and no advocate-client relationship is created by chatting with me.",
-      chips: ["Services and schemes", "Latest notifications", "Blog topics", "Reading material", "Ask Augustin directly"],
+      chips: ["Services and schemes", "Latest notifications", "Blog topics", "Reading material", "Other query"],
       gChoose: "Choose a service:", gTopic: "Choose a topic:", gWhat: "What it is", gLegal: "Legal basis", gRead: "Read the full note", gBack: "Back", gHome: "All services", gNote: "General information, not legal advice. Please check the current law and notification before acting.", gEng: "",
       about: "Advocate Augustin N Khristi practises in Vadodara, Gujarat. Enrolment: G/8754/2026, enrolled on 25 October 2026. He has two years of practical experience across legal, tax, finance and industrial work, including customs matters for industrial clients. The About page has more.",
       services: "The website covers these areas: customs and foreign trade, Free Trade Agreements, company law, intellectual property, and industrial and labour laws. Open the Services page for the detail on each.",
@@ -129,7 +130,7 @@
       thanks: "You are welcome. Ask anything else about this website.",
       fallback: "I am not sure I understood. You can try the buttons above, or ask about customs, MOOWR, FTAs, company law, intellectual property, labour laws, notifications or reading material. If it is something specific, you may contact Advocate Augustin directly.",
       more: "More on this website",
-      wa: "Ask on WhatsApp", mail: "Ask by email", call: "Call",
+      wa: "WhatsApp", mail: "Email", call: "Call",
       waText: "Hello Advocate Augustin, I visited your website and I have a query.",
       mailSub: "Query from website visitor"
     },
@@ -137,12 +138,12 @@
       title: "यहाँ पूछें",
       sub: "स्वचालित सहायक, एडवोकेट ऑगस्टिन नहीं",
       tip: "ऑगस्टिन से पूछें",
-      askbar: "ऑगस्टिन से सीधे पूछें:",
+      askbar: "अन्य प्रश्न?",
       ph: "अपना प्रश्न लिखें",
       send: "भेजें",
       hello: "नमस्ते, मैं इस वेबसाइट का स्वचालित सहायक हूँ। मैं इन पृष्ठों की जानकारी बता सकता हूँ: कार्य क्षेत्र, ब्लॉग, अधिसूचनाएँ और पठन सामग्री।",
       rule: "मैं वकील नहीं हूँ और न ही एडवोकेट ऑगस्टिन हूँ। मेरे उत्तर सामान्य जानकारी हैं, कानूनी सलाह नहीं, और मुझसे बात करने से वकील-मुवक्किल संबंध नहीं बनता।",
-      chips: ["सेवाएँ और योजनाएँ", "ताज़ा अधिसूचनाएँ", "ब्लॉग विषय", "पठन सामग्री", "ऑगस्टिन से सीधे पूछें"],
+      chips: ["सेवाएँ और योजनाएँ", "ताज़ा अधिसूचनाएँ", "ब्लॉग विषय", "पठन सामग्री", "अन्य प्रश्न"],
       gChoose: "एक सेवा चुनें:", gTopic: "एक विषय चुनें:", gWhat: "यह क्या है", gLegal: "कानूनी आधार", gRead: "पूरा नोट पढ़ें", gBack: "वापस", gHome: "सभी सेवाएँ", gNote: "यह सामान्य जानकारी है, कानूनी सलाह नहीं। कार्य करने से पहले वर्तमान कानून और अधिसूचना देखें।", gEng: "विवरण अंग्रेज़ी में हैं।",
       about: "एडवोकेट ऑगस्टिन एन ख्रिस्ती वडोदरा, गुजरात में प्रैक्टिस करते हैं। नामांकन: G/8754/2026, 25 अक्टूबर 2026 को नामांकित। उन्हें कानूनी, कर, वित्त और औद्योगिक कार्यों में दो वर्ष का व्यावहारिक अनुभव है। अधिक जानकारी के लिए परिचय पृष्ठ देखें।",
       services: "वेबसाइट इन क्षेत्रों को कवर करती है: सीमा शुल्क और विदेश व्यापार, मुक्त व्यापार समझौते, कंपनी कानून, बौद्धिक संपदा, और औद्योगिक एवं श्रम कानून। प्रत्येक का विवरण सेवा पृष्ठ पर है।",
@@ -236,14 +237,20 @@
     if (d.length === 10) d = "91" + d;
     return d;
   }
+  var IC = {
+    wa: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24s-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.88 2.4 1 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.29z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    call: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
+  };
+  function icon(a, kind, label) { a.innerHTML = IC[kind]; a.setAttribute("aria-label", label); a.title = label; return a; }
   function contactActions(b) {
     var t = tx(), q = lastUser ? (t.waText + "\n\n" + lastUser) : t.waText;
     var acts = el("div", "acts");
-    var wa = el("a", "wa", t.wa); wa.href = "https://wa.me/" + digits() + "?text=" + encodeURIComponent(q);
+    var wa = icon(el("a", "wa", ""), "wa", t.wa); wa.href = "https://wa.me/" + digits() + "?text=" + encodeURIComponent(q);
     wa.target = "_blank"; wa.rel = "noopener noreferrer";
-    var em = el("a", "", t.mail);
+    var em = icon(el("a", "", ""), "mail", t.mail);
     em.href = "mailto:" + email() + "?subject=" + encodeURIComponent(t.mailSub) + "&body=" + encodeURIComponent(q);
-    var cl = el("a", "", t.call); cl.href = "tel:+" + digits();
+    var cl = icon(el("a", "", ""), "call", t.call); cl.href = "tel:+" + digits();
     acts.appendChild(wa); acts.appendChild(em); acts.appendChild(cl);
     b.appendChild(acts);
   }
@@ -411,7 +418,7 @@
     var t = tx(), q = (input && input.value.trim()) || lastUser;
     var txt = q ? (t.waText + "\n\n" + q) : t.waText;
     askBar.firstChild.textContent = t.askbar;
-    askWa.textContent = t.wa; askMail.textContent = t.mail;
+    icon(askWa, "wa", t.wa); icon(askMail, "mail", t.mail);
     askWa.href = "https://wa.me/" + digits() + "?text=" + encodeURIComponent(txt);
     askMail.href = "mailto:" + email() + "?subject=" + encodeURIComponent(t.mailSub) + "&body=" + encodeURIComponent(txt);
   }
