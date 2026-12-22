@@ -279,6 +279,11 @@ button{font:inherit;color:inherit}
 .rf input:focus,.rf textarea:focus{outline:none;border-color:var(--night-accent)}
 .rf input[aria-invalid="true"],.rf textarea[aria-invalid="true"]{border-color:#ff7a7a}
 .rf textarea{min-height:110px;resize:vertical}
+.rtl{display:block;margin-bottom:6px;font:500 .74rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--night-mute)}
+.rtype{display:flex;gap:10px;flex-wrap:wrap}
+.rtype .ropt{display:flex;align-items:center;gap:8px;margin:0;padding:11px 16px;border:2px solid var(--night-line);background:var(--night-2);color:var(--night-ink);cursor:pointer;text-transform:none;letter-spacing:0;font:400 .95rem/1.2 var(--sans)}
+.rtype .ropt input{width:auto;padding:0;margin:0;accent-color:#fff}
+.rtype .ropt:has(input:checked){border-color:var(--night-accent);background:rgba(255,255,255,.08)}
 .rf .err{display:block;margin-top:5px;color:#ff7a7a;font-size:.85rem}
 .rsub{margin-top:20px;width:100%;justify-content:center;border-radius:0}
 .rres .msgbox{border-color:var(--night-line);color:var(--night-mute)}
@@ -723,8 +728,13 @@ html[lang="hi"] body{line-height:1.7}
         <p class="sub">You may use this form or the contact details on this page. Sending a message does not create an advocate-client relationship.</p>
         <form id="rform" novalidate autocomplete="on">
           <div class="rgrid">
+            <div class="rf full"><span class="rtl" id="rf-type-l">I am writing as</span>
+              <div class="rtype" role="radiogroup" aria-labelledby="rf-type-l">
+                <label class="ropt"><input type="radio" name="rtype" value="individual" checked><span>Individual</span></label>
+                <label class="ropt"><input type="radio" name="rtype" value="firm"><span>Firm or company</span></label>
+              </div></div>
             <div class="rf"><label for="rf-name">Full name *</label><input id="rf-name" name="name" type="text" autocomplete="name" required><span class="err" id="e-name" hidden></span></div>
-            <div class="rf"><label for="rf-company">Company name *</label><input id="rf-company" name="company" type="text" autocomplete="organization" required><span class="err" id="e-company" hidden></span></div>
+            <div class="rf" id="rf-company-wrap" hidden><label for="rf-company">Firm or company name *</label><input id="rf-company" name="company" type="text" autocomplete="organization"><span class="err" id="e-company" hidden></span></div>
             <div class="rf"><label for="rf-email">Email *</label><input id="rf-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email" hidden></span></div>
             <div class="rf"><label for="rf-phone">Phone</label><input id="rf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 ..."></div>
             <div class="rf full"><label for="rf-services">Your message</label><textarea id="rf-services" name="services"></textarea></div>
@@ -1496,15 +1506,19 @@ function initOwner(){
 function initForm(){
   var f=$("rform"),res=$("rres");
   var map={name:"rf-name",company:"rf-company",email:"rf-email"};
+  var wrap=$("rf-company-wrap");
+  function isFirm(){var r=f.querySelector('input[name="rtype"]:checked');return !!r&&r.value==="firm"}
+  function syncType(){var firm=isFirm();wrap.hidden=!firm;if(!firm){$("rf-company").value="";setErr("company","")}}
+  Array.prototype.forEach.call(f.querySelectorAll('input[name="rtype"]'),function(r){r.addEventListener("change",function(){syncType();if(isFirm())$("rf-company").focus()})});
   function setErr(k,msg){var el=$("e-"+k),inp=$(map[k]);el.hidden=!msg;el.textContent=msg||"";if(msg)inp.setAttribute("aria-invalid","true");else inp.removeAttribute("aria-invalid")}
   f.addEventListener("submit",function(e){
     e.preventDefault();
-    var v={name:$("rf-name").value.trim(),company:$("rf-company").value.trim(),email:$("rf-email").value.trim(),phone:$("rf-phone").value.trim(),services:$("rf-services").value.trim()};
+    var v={name:$("rf-name").value.trim(),company:isFirm()?$("rf-company").value.trim():"",email:$("rf-email").value.trim(),phone:$("rf-phone").value.trim(),services:$("rf-services").value.trim()};
     setErr("name",v.name?"":"Enter your full name.");
-    setErr("company",v.company?"":"Enter your company name.");
+    setErr("company",!isFirm()||v.company?"":"Enter your firm or company name.");
     setErr("email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)?"":"Enter a valid email address.");
-    if(!v.name||!v.company||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){var bad=f.querySelector('[aria-invalid="true"]');if(bad)bad.focus();return}
-    var msg="Hello Advocate Augustin N Khristi,\n\nName: "+v.name+"\nCompany: "+v.company+"\nEmail: "+v.email+(v.phone?"\nPhone: "+v.phone:"")+"\nMessage: "+(v.services||"Please contact me")+"\n\nThank you.";
+    if(!v.name||(isFirm()&&!v.company)||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){var bad=f.querySelector('[aria-invalid="true"]');if(bad)bad.focus();return}
+    var msg="Hello Advocate Augustin N Khristi,\n\nName: "+v.name+"\n"+(v.company?"Firm/Company: "+v.company+"\n":"Writing as: Individual\n")+"Email: "+v.email+(v.phone?"\nPhone: "+v.phone:"")+"\nMessage: "+(v.services||"Please contact me")+"\n\nThank you.";
     showResult(v,msg,false);
   });
   function showResult(v,msg,sent){
@@ -1515,7 +1529,7 @@ function initForm(){
     res.appendChild(h("div",{class:"msgbox"},pre,h("button",{class:"copy",type:"button",text:"Copy",onclick:function(ev){copyText(msg,ev.currentTarget,pre)}})));
     var acts=h("div",{class:"acts"});
     if(d)acts.appendChild(h("a",{class:"primary",href:"https://wa.me/"+d+"?text="+enc,target:"_blank",rel:"noopener",text:"Send on WhatsApp"}));
-    if(c.email)acts.appendChild(h("a",{href:"mailto:"+c.email+(c.email2?"?cc="+encodeURIComponent(c.email2)+"&":"?")+"subject="+encodeURIComponent("Enquiry from "+v.name+", "+v.company)+"&body="+enc,text:"Send by email"}));
+    if(c.email)acts.appendChild(h("a",{href:"mailto:"+c.email+(c.email2?"?cc="+encodeURIComponent(c.email2)+"&":"?")+"subject="+encodeURIComponent("Enquiry from "+v.name+(v.company?", "+v.company:""))+"&body="+enc,text:"Send by email"}));
     if(d)acts.appendChild(h("a",{href:"sms:+"+d+"?body="+enc,text:"Text message"}));
     res.appendChild(acts);
     res.appendChild(h("p",{class:"note",text:c.phone||c.email?"If a button does not open an app, copy the message and send it to "+[c.phone,c.email].filter(Boolean).join(" or ")+".":"My contact details are being added to this page."}));
