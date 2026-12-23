@@ -459,7 +459,7 @@
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     btn = el("button", "akb"); btn.type = "button";
     btn.setAttribute("aria-haspopup", "dialog"); btn.setAttribute("aria-expanded", "false");
-    var fi = new Image(); fi.className = "full"; fi.alt = ""; fi.src = "avatar-full.png?v=5"; btn.appendChild(fi); btn.appendChild(el("span", "tip", ""));
+    var fi = new Image(); fi.className = "full"; fi.alt = ""; fi.src = "avatar-full.png?v=6"; btn.appendChild(fi); btn.appendChild(el("span", "tip", ""));
     panel = el("div", "akp"); panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Website assistant");
     var head = el("div", "akh"); head.appendChild(avatarEl());
     var ttl = el("div"); ttl.appendChild(el("b", "", "")); ttl.appendChild(el("small", "", ""));
