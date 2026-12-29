@@ -89,7 +89,7 @@ for p in posts:
         page(p["title"] + " | Advocate Augustin N Khristi", desc, url, inner, ld))
 
 lst = "".join('<li><a href="%s.html">%s</a> <span class="meta">(%s)</span></li>' % (p["id"], E(p["title"]), p["date"]) for p in posts)
-idx = '%s<h1>Notes on customs, foreign trade, company and intellectual property law</h1><ul class="more">%s</ul><p><a href="%s/schemes/">All schemes and topics explained</a> | <a href="%s/">Open the full website</a></p>%s' % (NOTE, lst, SITE, SITE, footer())
+idx = '%s<h1>Notes on customs, foreign trade, company and intellectual property law</h1><ul class="more">%s</ul><p><a href="%s/schemes/">All schemes and topics explained</a> | <a href="%s/guides/">Practical guides</a> | <a href="%s/">Open the full website</a></p>%s' % (NOTE, lst, SITE, SITE, SITE, footer())
 open(os.path.join(ROOT, "blog", "index.html"), "w", encoding="utf-8").write(
     page("Notes on customs and trade law | Advocate Augustin N Khristi", "Plain-language notes on customs, foreign trade policy, FTAs, company law and intellectual property, by Advocate Augustin N Khristi, Vadodara.", SITE + "/blog/", idx))
 
@@ -128,8 +128,34 @@ body = "".join("<h2>%s</h2><ul class=\"more\">%s</ul>" % (E(c_), "".join('<li><a
 open(os.path.join(ROOT, "schemes", "index.html"), "w", encoding="utf-8").write(page(
     "Customs, trade, company and IP schemes explained | Advocate Augustin N Khristi",
     "Short explanations of customs and foreign trade schemes, free trade agreements, company law, intellectual property and labour laws, with benefits and legal basis.",
-    SITE + "/schemes/", "%s<h1>Schemes and topics explained</h1>%s<p><a href=\"../blog/\">All notes</a> | <a href=\"%s/\">Open the full website</a></p>%s" % (NOTE, body, SITE, footer())))
+    SITE + "/schemes/", "%s<h1>Schemes and topics explained</h1>%s<p><a href=\"../guides/\">Practical guides</a> | <a href=\"../blog/\">All notes</a> | <a href=\"%s/\">Open the full website</a></p>%s" % (NOTE, body, SITE, footer())))
 SURLS = [(SITE + "/schemes/", today)] + [("%s/schemes/%s.html" % (SITE, sl), today) for sl, t, i in spages]
+
+# ---------- practical guides (plain-language how-to pages) ----------
+import sys
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from guides_data import G
+os.makedirs(os.path.join(ROOT, "guides"), exist_ok=True)
+def sec(h, k, items):
+    if k == "p": return "<h2>%s</h2>%s" % (E(h), "".join("<p>%s</p>" % E(x) for x in items))
+    tag = "ul" if k == "ul" else "ol"
+    return "<h2>%s</h2><%s>%s</%s>" % (E(h), tag, "".join("<li>%s</li>" % E(x) for x in items), tag)
+for sl, ttl, cat, intro, secs in G:
+    url = "%s/guides/%s.html" % (SITE, sl)
+    inner = "%s<p class=\"meta\">%s</p><h1>%s</h1><p>%s</p>%s<p><a href=\"./\">All guides</a> | <a href=\"../schemes/\">Schemes and topics</a> | <a href=\"../blog/\">All notes</a> | <a href=\"%s/\">Open the full website</a></p>%s" % (
+        NOTE, E(cat), E(ttl), E(intro), "".join(sec(*x) for x in secs), SITE, footer())
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": ttl, "description": intro[:155], "datePublished": "2026-12-29", "dateModified": today,
+          "mainEntityOfPage": url, "author": {"@type": "Person", "name": "Augustin N Khristi", "jobTitle": "Advocate", "url": SITE + "/"}, "inLanguage": "en-IN"}
+    open(os.path.join(ROOT, "guides", sl + ".html"), "w", encoding="utf-8").write(page(ttl + " | Advocate Augustin N Khristi", intro[:155], url, inner, ld))
+gcats = []
+for g_ in G:
+    if g_[2] not in gcats: gcats.append(g_[2])
+gbody = "".join("<h2>%s</h2><ul class=\"more\">%s</ul>" % (E(c_), "".join('<li><a href="%s.html">%s</a></li>' % (g_[0], E(g_[1])) for g_ in G if g_[2] == c_)) for c_ in gcats)
+open(os.path.join(ROOT, "guides", "index.html"), "w", encoding="utf-8").write(page(
+    "Practical guides: company, trademark, labour and trade basics | Advocate Augustin N Khristi",
+    "Plain-language how-to guides on company registration, trademarks, labour laws, import-export and common legal steps in India.",
+    SITE + "/guides/", "%s<h1>Practical guides</h1>%s<p><a href=\"../schemes/\">Schemes and topics</a> | <a href=\"../blog/\">All notes</a> | <a href=\"%s/\">Open the full website</a></p>%s" % (NOTE, gbody, SITE, footer())))
+SURLS += [(SITE + "/guides/", today)] + [("%s/guides/%s.html" % (SITE, g_[0]), today) for g_ in G]
 
 urls = [(SITE + "/", today), (SITE + "/blog/", today)] + [("%s/blog/%s.html" % (SITE, p["id"]), p["date"]) for p in posts] + SURLS
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
