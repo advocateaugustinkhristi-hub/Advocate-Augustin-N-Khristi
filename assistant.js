@@ -130,6 +130,7 @@
       disclaimer: "This website is for information only. It is not an advertisement or solicitation, and nothing on it is legal advice. The full disclaimer is shown when you enter the website.",
       lang: "You can switch between English and Hindi with the button at the top of the page.",
       thanks: "You are welcome. Ask anything else about this website.",
+      pagesIntro: "These pages on the website may help:",
       fallback: "I am not sure I understood. You can try the buttons above, or ask about customs, MOOWR, FTAs, company law, intellectual property, labour laws, notifications or reading material. If it is something specific, you may contact Advocate Augustin directly.",
       more: "More on this website",
       wa: "WhatsApp", mail: "Email", call: "Call",
@@ -160,6 +161,7 @@
       disclaimer: "यह वेबसाइट केवल जानकारी के लिए है। यह विज्ञापन या काम का आग्रह नहीं है, और इस पर कुछ भी कानूनी सलाह नहीं है। पूरी अस्वीकरण सूचना वेबसाइट में प्रवेश करते समय दिखाई जाती है।",
       lang: "पृष्ठ के ऊपर के बटन से आप अंग्रेज़ी और हिंदी के बीच बदल सकते हैं।",
       thanks: "आपका स्वागत है। इस वेबसाइट के बारे में कुछ और पूछ सकते हैं।",
+      pagesIntro: "वेबसाइट के ये पृष्ठ आपके काम आ सकते हैं:",
       fallback: "मैं समझ नहीं पाया। ऊपर के बटन आज़मा सकते हैं, या सीमा शुल्क, MOOWR, FTA, कंपनी कानून, बौद्धिक संपदा, श्रम कानून, अधिसूचनाएँ या पठन सामग्री के बारे में पूछ सकते हैं। कोई विशेष बात हो तो आप एडवोकेट ऑगस्टिन से सीधे संपर्क कर सकते हैं।",
       more: "वेबसाइट पर और जानकारी",
       wa: "व्हाट्सऐप पर पूछें", mail: "ईमेल से पूछें", call: "कॉल",
@@ -210,6 +212,19 @@
     });
     res.sort(function (a, b) { return b.s - a.s || ((b.p.date || "") > (a.p.date || "") ? 1 : -1); });
     return res.slice(0, 3).map(function (x) { return x.p; });
+  }
+
+  function searchPages(q) {
+    var tk = tokens(q), pg = window.AK_PAGES || [], res = [];
+    if (!tk.length) return [];
+    pg.forEach(function (x) {
+      var t = x[0].toLowerCase(), sc = 0;
+      tk.forEach(function (w) { if (w.length > 2 && t.indexOf(w) > -1) sc += 1; });
+      if (sc >= 1) res.push({ x: x, s: sc });
+    });
+    res.sort(function (a, b) { return b.s - a.s; });
+    var top = res.length ? res[0].s : 0;
+    return res.filter(function (r) { return r.s === top; }).slice(0, 3).map(function (r) { return r.x; });
   }
 
   /* ---------- UI ---------- */
@@ -311,7 +326,7 @@
     if (/\b(services?|areas? of (work|practice)|practice areas?|what do you (do|handle)|what does (he|augustin) do|help with)\b|क्षेत्र|सेवा|कार्य/.test(s))
       return guideHome();
 
-    var hits = searchPosts(q);
+    var hits = searchPosts(q), phits = searchPages(q);
     var legalish = /\b(should i|can i|am i|my case|my matter|dispute|notice|court|fir|arrest|sue|legal advice|opinion|penalty|prosecut|summons|recover|divorce|custody|property)\b|मेरा मामला|नोटिस|कोर्ट/.test(s);
     if (legalish) {
       return reply(function (b) {
@@ -323,7 +338,11 @@
       return reply(function (b) {
         text(b, t.blogsIntro);
         hits.forEach(function (p) { link(b, "#post-" + p.id, p.title); });
+        if (phits.length) { text(b, "\n\n" + t.pagesIntro); phits.forEach(function (x) { link(b, x[1], x[0]); }); }
       });
+    }
+    if (phits.length) {
+      return reply(function (b) { text(b, t.pagesIntro); phits.forEach(function (x) { link(b, x[1], x[0]); }); });
     }
     var servHit = /\b(customs|fta|moowr|epcg|company|llp|trademark|trade mark|patent|copyright|labour|labor|wages|import|export|dgft|cbic|gst)\b/.test(s);
     if (servHit) return reply(function (b) { text(b, t.noPost); link(b, "#blogs", t.more); text(b, "\n"); link(b, "#services", t.services.split(".")[0] + "."); });
