@@ -89,11 +89,49 @@ for p in posts:
         page(p["title"] + " | Advocate Augustin N Khristi", desc, url, inner, ld))
 
 lst = "".join('<li><a href="%s.html">%s</a> <span class="meta">(%s)</span></li>' % (p["id"], E(p["title"]), p["date"]) for p in posts)
-idx = '%s<h1>Notes on customs, foreign trade, company and intellectual property law</h1><ul class="more">%s</ul><p><a href="%s/">Open the full website</a></p>%s' % (NOTE, lst, SITE, footer())
+idx = '%s<h1>Notes on customs, foreign trade, company and intellectual property law</h1><ul class="more">%s</ul><p><a href="%s/schemes/">All schemes and topics explained</a> | <a href="%s/">Open the full website</a></p>%s' % (NOTE, lst, SITE, SITE, footer())
 open(os.path.join(ROOT, "blog", "index.html"), "w", encoding="utf-8").write(
     page("Notes on customs and trade law | Advocate Augustin N Khristi", "Plain-language notes on customs, foreign trade policy, FTAs, company law and intellectual property, by Advocate Augustin N Khristi, Vadodara.", SITE + "/blog/", idx))
 
-urls = [(SITE + "/", today), (SITE + "/blog/", today)] + [("%s/blog/%s.html" % (SITE, p["id"]), p["date"]) for p in posts]
+# ---------- scheme and topic pages (vetted summary only: what it is, benefits, legal basis) ----------
+SCH = json.load(open(os.path.join(ROOT, "tools", "schemes.json"), encoding="utf-8"))
+TITLE = {"Asia": "India's free trade agreements with Asian countries", "South Asia and developing world": "India's trade agreements with South Asia and developing countries",
+         "Gulf, Africa and Oceania": "India's trade agreements with the Gulf, Africa and Oceania", "UK, EFTA and EU": "India's trade agreements with the UK, EFTA and the EU",
+         "Americas and talks": "India's trade agreements and talks in the Americas", "All agreements at a glance": "India's free trade agreements at a glance",
+         "LLP or company?": "LLP or private limited company: which to choose", "Who owns the IP?": "Who owns the IP: employer, contractor or creator",
+         "Design": "Design registration in India", "Trademark": "Trademark registration in India", "Copyright": "Copyright registration in India", "Patent": "Patent registration in India",
+         "Appeals": "Customs appeals: Commissioner (Appeals), CESTAT and beyond", "SEZ": "Special Economic Zones (SEZ) in India", "100% EOU": "100% Export Oriented Unit (EOU) scheme",
+         "Customs refund": "Customs refund under section 27", "Show cause notice": "Customs show cause notice: what to do", "Advance ruling": "Customs advance ruling",
+         "Directors and DIN": "Directors and DIN under the Companies Act", "Annual compliance": "Annual compliance for companies and LLPs", "Arbitration": "Arbitration in India", "Legal notice": "Legal notice in India", "Business agreements": "Business agreements: key points"}
+def slug(x): return re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")
+os.makedirs(os.path.join(ROOT, "schemes"), exist_ok=True)
+live_ids = {p["id"] for p in posts}
+spages = []
+for it in SCH:
+    sl = slug(it["label"]); ttl = TITLE.get(it["label"], it["label"] + " explained"); spages.append((sl, ttl, it))
+for sl, ttl, it in spages:
+    url = "%s/schemes/%s.html" % (SITE, sl)
+    desc = re.sub(r"\s+", " ", it["what"])[:155]
+    rel = "".join('<li><a href="%s.html">%s</a></li>' % (s2, E(t2)) for s2, t2, i2 in spages if i2["cat"] == it["cat"] and s2 != sl)
+    postlink = ('<p><a href="../blog/%s.html">Read the full note on this topic</a></p>' % it["post"]) if it.get("post") in live_ids else ""
+    inner = ('%s<p class="meta">%s</p><h1>%s</h1><h2>What is it?</h2><p>%s</p><h2>%s</h2><ul>%s</ul><h2>Legal basis</h2><ul>%s</ul>%s'
+             '<h2>Related topics</h2><ul class="more">%s</ul><p><a href="./">All schemes and topics</a> | <a href="../blog/">All notes</a> | <a href="%s/">Open the full website</a></p>%s') % (
+             NOTE, E(it["cat"]), E(ttl), E(it["what"]), E(it.get("hh") or "Benefits"), "".join("<li>%s</li>" % E(b) for b in it["ben"]),
+             "".join("<li>%s</li>" % E(b) for b in it["law"]), postlink, rel, SITE, footer())
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": ttl, "description": desc, "datePublished": "2026-12-29", "dateModified": today,
+          "mainEntityOfPage": url, "author": {"@type": "Person", "name": "Augustin N Khristi", "jobTitle": "Advocate", "url": SITE + "/"}, "inLanguage": "en-IN"}
+    open(os.path.join(ROOT, "schemes", sl + ".html"), "w", encoding="utf-8").write(page(ttl + " | Advocate Augustin N Khristi", desc, url, inner, ld))
+cats = []
+for sl, ttl, it in spages:
+    if it["cat"] not in cats: cats.append(it["cat"])
+body = "".join("<h2>%s</h2><ul class=\"more\">%s</ul>" % (E(c_), "".join('<li><a href="%s.html">%s</a></li>' % (s2, E(t2)) for s2, t2, i2 in spages if i2["cat"] == c_)) for c_ in cats)
+open(os.path.join(ROOT, "schemes", "index.html"), "w", encoding="utf-8").write(page(
+    "Customs, trade, company and IP schemes explained | Advocate Augustin N Khristi",
+    "Short explanations of customs and foreign trade schemes, free trade agreements, company law, intellectual property and labour laws, with benefits and legal basis.",
+    SITE + "/schemes/", "%s<h1>Schemes and topics explained</h1>%s<p><a href=\"../blog/\">All notes</a> | <a href=\"%s/\">Open the full website</a></p>%s" % (NOTE, body, SITE, footer())))
+SURLS = [(SITE + "/schemes/", today)] + [("%s/schemes/%s.html" % (SITE, sl), today) for sl, t, i in spages]
+
+urls = [(SITE + "/", today), (SITE + "/blog/", today)] + [("%s/blog/%s.html" % (SITE, p["id"]), p["date"]) for p in posts] + SURLS
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % "\n".join(
         "<url><loc>%s</loc><lastmod>%s</lastmod></url>" % (u, m) for u, m in urls))

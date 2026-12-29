@@ -1,0 +1,940 @@
+[
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Customs duty schemes",
+  "label": "MOOWR",
+  "what": "Manufacture or do other work in a bonded warehouse, without paying customs duty on the imported goods at the time of import.",
+  "ben": [
+   "Duty is paid later, only when goods are cleared for sale in India",
+   "No import duty on imported goods used in goods that are exported",
+   "Cash stays in the business instead of being locked in duty"
+  ],
+  "law": [
+   "Customs Act, 1962: section 65",
+   "MOOWR (No. 2) Regulations, 2019 (Notification 69/2019-Customs (N.T.)), amended by Notification 105/2026",
+   "Licence under the Customs Warehouse Licensing Regulations, 2026 (from 1 January 2027) and a bond under section 59"
+  ],
+  "post": "moowr-simple-guide-c3",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Customs duty schemes",
+  "label": "EMI (pay duty monthly)",
+  "what": "An approved manufacturer-importer clears goods first and pays the customs duty for the whole month together.",
+  "ben": [
+   "No duty payment at every clearance",
+   "Total duty is paid by the 1st of the next month",
+   "Helps cash flow for regular importers"
+  ],
+  "law": [
+   "Deferred Payment of Import Duty Rules, 2016",
+   "CBIC Circular No. 08/2026-Customs (28 February 2026)",
+   "Available from 1 April 2026 until 31 March 2028"
+  ],
+  "post": "emi-scheme-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Customs duty schemes",
+  "label": "IGCR (end-use concession)",
+  "what": "A lower rate of duty on goods that are used for a stated purpose, such as making a specific product.",
+  "ben": [
+   "Lower customs duty on eligible goods",
+   "A clear process for registration and records"
+  ],
+  "law": [
+   "Customs (Import of Goods at Concessional Rate of Duty or for Specified End Use) Rules, 2022 (earlier IGCR Rules, 2017)",
+   "The concession itself comes from the relevant customs notification"
+  ],
+  "post": "igcr-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Customs duty schemes",
+  "label": "Bonded warehouse",
+  "what": "Store imported goods in a licensed warehouse and pay duty only when the goods leave.",
+  "ben": [
+   "Duty is not paid while goods are stored",
+   "Duty is paid when goods are cleared for home use",
+   "Goods can be exported without import duty"
+  ],
+  "law": [
+   "Customs Act, 1962: Chapter IX; section 57 (public warehouse), 58 (private warehouse), 59 (bond)",
+   "Section 68 (clearance for home consumption) and section 69 (clearance for export)",
+   "New Customs Warehouse Regulations, 2026 start on 1 January 2027"
+  ],
+  "post": "bonded-warehouse-customs",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Customs duty schemes",
+  "label": "Duty drawback",
+  "what": "Getting customs duty back, after export, on imported inputs used in the exported goods.",
+  "ben": [
+   "Refund of duty on inputs",
+   "A fixed All Industry Rate by tariff code, or a Brand Rate worked out from your own inputs",
+   "Paid into the bank account registered on ICEGATE"
+  ],
+  "law": [
+   "Customs Act, 1962: sections 74 and 75",
+   "Customs and Central Excise Duties Drawback Rules, 2017"
+  ],
+  "post": "duty-drawback-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Customs duty schemes",
+  "label": "Advance ruling",
+  "what": "Asking customs in advance how a rule will apply to your import, before you import.",
+  "ben": [
+   "Certainty before the shipment arrives",
+   "The ruling binds you and customs for that matter"
+  ],
+  "law": [
+   "Customs Act, 1962: Chapter VB (sections 28E to 28M)",
+   "Handled by the Authority for Advance Rulings"
+  ],
+  "post": "customs-advance-ruling",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Customs duty schemes",
+  "label": "AEO (trusted trader)",
+  "what": "Recognition for traders with a good compliance record.",
+  "ben": [
+   "Smoother customs clearance",
+   "Fewer checks for trusted operators"
+  ],
+  "law": [
+   "CBIC's Authorised Economic Operator programme (circulars)"
+  ],
+  "post": "aeo-programme",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Export schemes (DGFT)",
+  "label": "Advance Authorisation",
+  "what": "Import inputs without customs duty, to make goods that are exported.",
+  "ben": [
+   "Basic customs duty and other duties on the inputs are exempted, along with IGST and compensation cess",
+   "Export obligation period of 18 months, with at least 15% value addition"
+  ],
+  "law": [
+   "Foreign Trade Policy 2023, Chapter 4",
+   "Foreign Trade (Development and Regulation) Act, 1992",
+   "Customs Notification 18/2015-Customs"
+  ],
+  "post": "advance-authorisation-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Export schemes (DGFT)",
+  "label": "EPCG (capital goods)",
+  "what": "Import capital goods at zero customs duty, and promise to export a set value of goods.",
+  "ben": [
+   "Zero customs duty on machinery",
+   "Export obligation is generally 6 times the duty saved, within 6 years"
+  ],
+  "law": [
+   "Foreign Trade Policy 2023, Chapter 5",
+   "Customs Notification 16/2015-Customs",
+   "Closed by the Export Obligation Discharge Certificate (EODC)"
+  ],
+  "post": "epcg-scheme-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Export schemes (DGFT)",
+  "label": "100% EOU",
+  "what": "A unit that exports its production and imports what it needs without duty.",
+  "ben": [
+   "Duty-free import of goods needed for production",
+   "Focus on exports"
+  ],
+  "law": [
+   "Foreign Trade Policy 2023, Chapter 6",
+   "Customs Notification 52/2003-Customs"
+  ],
+  "post": "eou-scheme",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Export schemes (DGFT)",
+  "label": "RoDTEP",
+  "what": "Refund of hidden central, state and local taxes that exporters pay.",
+  "ben": [
+   "The refund is a percentage of export value",
+   "Given as an electronic scrip in the ICEGATE account, usable to pay basic customs duty"
+  ],
+  "law": [
+   "Foreign Trade Policy 2023",
+   "Rates are listed item by item in a schedule"
+  ],
+  "post": "rodtep-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Export schemes (DGFT)",
+  "label": "RoSCTL (garments)",
+  "what": "Refund of State and Central taxes and levies on garment and made-up exports.",
+  "ben": [
+   "A percentage rebate on export value",
+   "Claimed on the shipping bill"
+  ],
+  "law": [
+   "Rates notified by the Ministry of Textiles",
+   "Runs for a fixed period, so check the shipment date"
+  ],
+  "post": "rosctl-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Export schemes (DGFT)",
+  "label": "SEZ",
+  "what": "A special zone for manufacturing and services for export.",
+  "ben": [
+   "Duty-free import and procurement for authorised operations",
+   "A simpler single-window set-up"
+  ],
+  "law": [
+   "Special Economic Zones Act, 2005: section 26",
+   "SEZ Rules, 2006"
+  ],
+  "post": "sez-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Export schemes (DGFT)",
+  "label": "Export obligation and EODC",
+  "what": "Proving that the promise made under a scheme has been kept.",
+  "ben": [
+   "Closing the authorisation",
+   "Avoids repaying duty with interest"
+  ],
+  "law": [
+   "Foreign Trade Policy and Handbook of Procedures"
+  ],
+  "post": "export-obligation-eodc",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Basics and disputes",
+  "label": "IEC (import-export code)",
+  "what": "The 10-digit number every importer and exporter needs.",
+  "ben": [
+   "Allows you to import and export",
+   "One-time registration with DGFT"
+  ],
+  "law": [
+   "Foreign Trade (Development and Regulation) Act, 1992: section 7"
+  ],
+  "post": "iec-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Basics and disputes",
+  "label": "SCOMET (export licence)",
+  "what": "A list of sensitive goods and technology for which an export needs a licence.",
+  "ben": [
+   "Tells you early whether a licence is needed"
+  ],
+  "law": [
+   "Appendix 3 to Schedule 2 of the ITC (HS) Classification",
+   "Foreign Trade (Development and Regulation) Act, 1992"
+  ],
+  "post": "scomet-simple-guide",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Basics and disputes",
+  "label": "Customs valuation",
+  "what": "On what value duty is charged.",
+  "ben": [
+   "Transaction value is the starting point",
+   "A fixed order of other methods if it is rejected"
+  ],
+  "law": [
+   "Customs Act, 1962: section 14",
+   "Customs Valuation (Determination of Value of Imported Goods) Rules, 2007"
+  ],
+  "post": "customs-valuation",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Basics and disputes",
+  "label": "Anti-dumping and safeguard duty",
+  "what": "Extra duties that protect Indian industry from unfair or sudden imports.",
+  "ben": [
+   "Helps you check the real duty on a product before ordering"
+  ],
+  "law": [
+   "Customs Tariff Act, 1975: section 9A (anti-dumping), section 9 (countervailing), section 8B (safeguard)"
+  ],
+  "post": "anti-dumping-duty-cvd-safeguard",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Basics and disputes",
+  "label": "Show cause notice",
+  "what": "A notice from customs asking why duty, penalty or confiscation should not follow.",
+  "ben": [
+   "Gives you a chance to reply and be heard"
+  ],
+  "law": [
+   "Customs Act, 1962: section 28 (demand of duty); sections 111, 112 and 114 (confiscation and penalty)"
+  ],
+  "post": "customs-show-cause-notice-simple-guide",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Basics and disputes",
+  "label": "Appeals",
+  "what": "Where to go if you disagree with a customs order.",
+  "ben": [
+   "A defined path with time limits"
+  ],
+  "law": [
+   "Customs Act, 1962: Chapter XV"
+  ],
+  "post": "customs-appeals",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Customs and foreign trade",
+  "grp": "Basics and disputes",
+  "label": "Customs refund",
+  "what": "Getting back duty paid by mistake or in excess.",
+  "ben": [
+   "A claim route with a time limit"
+  ],
+  "law": [
+   "Customs Act, 1962: section 27"
+  ],
+  "post": "customs-refund",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Free Trade Agreements",
+  "grp": "FTA notes",
+  "label": "All agreements at a glance",
+  "what": "A list of India's trade agreements and their status.",
+  "ben": [
+   "See which partner countries give lower duty"
+  ],
+  "law": [
+   "Each agreement's own text",
+   "Customs notifications for preferential rates"
+  ],
+  "post": "india-fta-overview",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Free Trade Agreements",
+  "grp": "FTA notes",
+  "label": "How to claim FTA benefit",
+  "what": "The proof of origin and the risks.",
+  "ben": [
+   "Lower or nil duty on goods that meet the origin rules"
+  ],
+  "law": [
+   "Customs Act, 1962: section 28DA",
+   "CAROTAR: Customs (Administration of Rules of Origin under Trade Agreements) Rules, 2020"
+  ],
+  "post": "fta-how-to-claim",
+  "hh": null
+ },
+ {
+  "cat": "Free Trade Agreements",
+  "grp": "FTA notes",
+  "label": "Rules of origin",
+  "what": "The conditions that make goods eligible.",
+  "ben": [
+   "Shows when a product can claim the benefit"
+  ],
+  "law": [
+   "CAROTAR, 2020",
+   "Origin rules in each agreement"
+  ],
+  "post": "rules-of-origin-fta",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Free Trade Agreements",
+  "grp": "FTA notes",
+  "label": "Asia",
+  "what": "ASEAN, Japan, Korea, Singapore, Malaysia and Thailand.",
+  "ben": [
+   "Preferential duty on eligible goods"
+  ],
+  "law": [
+   "Each agreement and its customs notification"
+  ],
+  "post": "fta-asia-agreements",
+  "hh": null
+ },
+ {
+  "cat": "Free Trade Agreements",
+  "grp": "FTA notes",
+  "label": "South Asia and developing world",
+  "what": "SAFTA, Sri Lanka, Nepal, Bhutan and others.",
+  "ben": [
+   "Preferential duty on eligible goods"
+  ],
+  "law": [
+   "Each agreement and its customs notification"
+  ],
+  "post": "fta-south-asia-agreements",
+  "hh": null
+ },
+ {
+  "cat": "Free Trade Agreements",
+  "grp": "FTA notes",
+  "label": "Gulf, Africa and Oceania",
+  "what": "UAE, Oman, Mauritius, Australia and New Zealand.",
+  "ben": [
+   "Preferential duty on eligible goods"
+  ],
+  "law": [
+   "Each agreement and its customs notification"
+  ],
+  "post": "fta-gulf-africa-oceania",
+  "hh": null
+ },
+ {
+  "cat": "Free Trade Agreements",
+  "grp": "FTA notes",
+  "label": "UK, EFTA and EU",
+  "what": "India's agreements with Europe.",
+  "ben": [
+   "Preferential duty on eligible goods"
+  ],
+  "law": [
+   "Each agreement and its customs notification"
+  ],
+  "post": "fta-europe-agreements",
+  "hh": null
+ },
+ {
+  "cat": "Free Trade Agreements",
+  "grp": "FTA notes",
+  "label": "Americas and talks",
+  "what": "Chile, MERCOSUR and agreements under negotiation.",
+  "ben": [
+   "Shows what may come next"
+  ],
+  "law": [
+   "Agreement texts when concluded"
+  ],
+  "post": "fta-americas-negotiations",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Company law",
+  "grp": "Starting and running a company",
+  "label": "Private limited company",
+  "what": "A company owned by its shareholders, with limited liability.",
+  "ben": [
+   "A separate legal entity",
+   "Members' liability is limited",
+   "The company continues even if members change"
+  ],
+  "law": [
+   "Companies Act, 2013: sections 2(68), 3 and 7 (incorporation), 4 (memorandum) and 5 (articles)"
+  ],
+  "post": "private-limited-company-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Company law",
+  "grp": "Starting and running a company",
+  "label": "One Person Company",
+  "what": "A company with a single owner.",
+  "ben": [
+   "Limited liability for one owner",
+   "Simple structure"
+  ],
+  "law": [
+   "Companies Act, 2013: sections 2(62) and 3(1)(c)",
+   "Companies (Incorporation) Rules, 2014"
+  ],
+  "post": "one-person-company",
+  "hh": null
+ },
+ {
+  "cat": "Company law",
+  "grp": "Starting and running a company",
+  "label": "LLP or company?",
+  "what": "Comparing a Limited Liability Partnership with a private company.",
+  "ben": [
+   "Helps you choose the right structure"
+  ],
+  "law": [
+   "Limited Liability Partnership Act, 2008",
+   "Companies Act, 2013"
+  ],
+  "post": "llp-vs-company",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Company law",
+  "grp": "Starting and running a company",
+  "label": "Section 8 company",
+  "what": "A company for charitable or similar objects, with no profit distribution.",
+  "ben": [
+   "Suits non-profit work"
+  ],
+  "law": [
+   "Companies Act, 2013: section 8"
+  ],
+  "post": "section-8-company",
+  "hh": null
+ },
+ {
+  "cat": "Company law",
+  "grp": "Starting and running a company",
+  "label": "Directors and DIN",
+  "what": "Who directors are, and their duties.",
+  "ben": [
+   "Clear responsibilities"
+  ],
+  "law": [
+   "Companies Act, 2013: sections 149, 153 to 159 (DIN) and 166 (duties)"
+  ],
+  "post": "directors-duties-din",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Company law",
+  "grp": "Starting and running a company",
+  "label": "Annual compliance",
+  "what": "The yearly filings and meetings of a company.",
+  "ben": [
+   "Avoids late fees and penalties"
+  ],
+  "law": [
+   "Companies Act, 2013: sections 92 (annual return), 96 (AGM), 137 (financial statements), 139 (auditor), 403 (additional fee)"
+  ],
+  "post": "company-annual-compliance",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Company law",
+  "grp": "Starting and running a company",
+  "label": "Share allotment and transfer",
+  "what": "How shares are issued and moved.",
+  "ben": [
+   "Clear ownership records"
+  ],
+  "law": [
+   "Companies Act, 2013: sections 39 (allotment) and 56 (transfer)"
+  ],
+  "post": "share-allotment-transfer",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Company law",
+  "grp": "Starting and running a company",
+  "label": "Striking off a company",
+  "what": "Closing a company that is no longer working.",
+  "ben": [
+   "A simpler way to close"
+  ],
+  "law": [
+   "Companies Act, 2013: section 248"
+  ],
+  "post": "strike-off-company",
+  "hh": null
+ },
+ {
+  "cat": "Company law",
+  "grp": "Starting and running a company",
+  "label": "FEMA and foreign investment",
+  "what": "Rules for foreign money coming into or going out of a business.",
+  "ben": [
+   "Helps stay within the exchange control rules"
+  ],
+  "law": [
+   "Foreign Exchange Management Act, 1999",
+   "FEMA (Non-debt Instruments) Rules, 2019"
+  ],
+  "post": "fema-foreign-investment",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Intellectual property",
+  "grp": "Protecting your work",
+  "label": "Trademark",
+  "what": "Protecting a brand name or logo.",
+  "ben": [
+   "Exclusive right to use the mark for your goods or services",
+   "Right to take action against infringement",
+   "Renewable every 10 years"
+  ],
+  "law": [
+   "Trade Marks Act, 1999: section 18 (application), 23 (registration), 25 (renewal) and 29 (infringement)"
+  ],
+  "post": "trademark-registration-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Intellectual property",
+  "grp": "Protecting your work",
+  "label": "Trademark opposition and renewal",
+  "what": "Objecting to another mark, and renewing your own.",
+  "ben": [
+   "Keeps your mark protected"
+  ],
+  "law": [
+   "Trade Marks Act, 1999: sections 21 (opposition) and 25 (renewal)"
+  ],
+  "post": "trademark-opposition-renewal",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Intellectual property",
+  "grp": "Protecting your work",
+  "label": "Copyright",
+  "what": "Protecting books, music, art, films and software.",
+  "ben": [
+   "Protection arises when the work is created",
+   "Registration helps as evidence",
+   "Lasts for the author's life and 60 years after"
+  ],
+  "law": [
+   "Copyright Act, 1957: sections 13 (works), 17 (first owner) and 22 (term)"
+  ],
+  "post": "copyright-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Intellectual property",
+  "grp": "Protecting your work",
+  "label": "Patent",
+  "what": "Protecting a new invention.",
+  "ben": [
+   "Exclusive right to make, use and sell the invention",
+   "Lasts 20 years"
+  ],
+  "law": [
+   "Patents Act, 1970: sections 3 (not inventions), 6 (who may apply) and 53 (term)"
+  ],
+  "post": "patent-simple-guide",
+  "hh": null
+ },
+ {
+  "cat": "Intellectual property",
+  "grp": "Protecting your work",
+  "label": "Design",
+  "what": "Protecting the look of a product.",
+  "ben": [
+   "Exclusive right to the registered design",
+   "10 years, extendable by 5"
+  ],
+  "law": [
+   "Designs Act, 2000: sections 5 (registration) and 11 (term)"
+  ],
+  "post": "design-registration-simple",
+  "hh": null
+ },
+ {
+  "cat": "Intellectual property",
+  "grp": "Protecting your work",
+  "label": "Geographical Indications",
+  "what": "Protecting names linked to a place, such as a regional product.",
+  "ben": [
+   "Protects the name for the producers of that place",
+   "Valid for 10 years, renewable"
+  ],
+  "law": [
+   "Geographical Indications of Goods (Registration and Protection) Act, 1999"
+  ],
+  "post": "geographical-indications",
+  "hh": null
+ },
+ {
+  "cat": "Intellectual property",
+  "grp": "Protecting your work",
+  "label": "IP licence and assignment",
+  "what": "Letting others use your IP, or selling it.",
+  "ben": [
+   "Earn from your IP without losing control"
+  ],
+  "law": [
+   "Copyright Act, 1957: sections 18 and 19",
+   "Trade Marks Act, 1999 (assignment and licensing provisions)"
+  ],
+  "post": "ip-licence-assignment",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Intellectual property",
+  "grp": "Protecting your work",
+  "label": "Who owns the IP?",
+  "what": "Employees and contractors.",
+  "ben": [
+   "Avoids disputes about ownership"
+  ],
+  "law": [
+   "Copyright Act, 1957: section 17"
+  ],
+  "post": "ip-ownership-employees-contractors",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Industrial and labour laws",
+  "grp": "The four Labour Codes and others",
+  "label": "Code on Wages, 2019",
+  "what": "Minimum wages, timely payment of wages, bonus and equal pay.",
+  "ben": [
+   "Brings four older wage laws into one",
+   "Protects wages and gives employers one set of rules"
+  ],
+  "law": [
+   "Code on Wages, 2019 (Act 29 of 2019)"
+  ],
+  "post": null,
+  "hh": "What it gives"
+ },
+ {
+  "cat": "Industrial and labour laws",
+  "grp": "The four Labour Codes and others",
+  "label": "Industrial Relations Code, 2020",
+  "what": "Trade unions, standing orders, disputes, layoff and retrenchment.",
+  "ben": [
+   "Brings three older laws into one",
+   "A clear path for settling disputes"
+  ],
+  "law": [
+   "Industrial Relations Code, 2020 (Act 35 of 2020)"
+  ],
+  "post": null,
+  "hh": "What it gives"
+ },
+ {
+  "cat": "Industrial and labour laws",
+  "grp": "The four Labour Codes and others",
+  "label": "Code on Social Security, 2020",
+  "what": "Provident fund, ESI, gratuity, maternity benefit and similar benefits.",
+  "ben": [
+   "Brings several older laws into one",
+   "Social security benefits for workers"
+  ],
+  "law": [
+   "Code on Social Security, 2020 (Act 36 of 2020)"
+  ],
+  "post": null,
+  "hh": "What it gives"
+ },
+ {
+  "cat": "Industrial and labour laws",
+  "grp": "The four Labour Codes and others",
+  "label": "OSH Code, 2020",
+  "what": "Safety, health and working conditions, including factories.",
+  "ben": [
+   "Brings many older laws, including the Factories Act, into one",
+   "Safer workplaces"
+  ],
+  "law": [
+   "Occupational Safety, Health and Working Conditions Code, 2020 (Act 37 of 2020)"
+  ],
+  "post": null,
+  "hh": "What it gives"
+ },
+ {
+  "cat": "Industrial and labour laws",
+  "grp": "The four Labour Codes and others",
+  "label": "Factories Act, 1948",
+  "what": "Safety and welfare in factories.",
+  "ben": [
+   "Basic safety and working-hour rules"
+  ],
+  "law": [
+   "Factories Act, 1948"
+  ],
+  "post": null,
+  "hh": "What it gives"
+ },
+ {
+  "cat": "Industrial and labour laws",
+  "grp": "The four Labour Codes and others",
+  "label": "POSH Act, 2013",
+  "what": "Prevention of sexual harassment at the workplace.",
+  "ben": [
+   "A safe workplace",
+   "A complaints committee in each workplace"
+  ],
+  "law": [
+   "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013: section 4 (Internal Committee)"
+  ],
+  "post": null,
+  "hh": "What it gives"
+ },
+ {
+  "cat": "Industrial and labour laws",
+  "grp": "The four Labour Codes and others",
+  "label": "Water Act, 1974",
+  "what": "Controlling water pollution from industry.",
+  "ben": [
+   "Clear consent rules for industry"
+  ],
+  "law": [
+   "Water (Prevention and Control of Pollution) Act, 1974: section 25 (consent)"
+  ],
+  "post": null,
+  "hh": "What it gives"
+ },
+ {
+  "cat": "Other topics",
+  "grp": "Everyday legal topics",
+  "label": "Legal notice",
+  "what": "A written notice sent before taking a matter further.",
+  "ben": [
+   "A formal first step"
+  ],
+  "law": [
+   "Code of Civil Procedure, 1908: section 80 (suits against the government)"
+  ],
+  "post": "legal-notice-simple",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Other topics",
+  "grp": "Everyday legal topics",
+  "label": "Business agreements",
+  "what": "What a good agreement contains.",
+  "ben": [
+   "Fewer disputes later"
+  ],
+  "law": [
+   "Indian Contract Act, 1872"
+  ],
+  "post": "agreement-drafting-basics",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Other topics",
+  "grp": "Everyday legal topics",
+  "label": "Cheque dishonour",
+  "what": "When a cheque is returned unpaid.",
+  "ben": [
+   "A legal route for recovery"
+  ],
+  "law": [
+   "Negotiable Instruments Act, 1881: section 138"
+  ],
+  "post": "cheque-bounce-section-138",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Other topics",
+  "grp": "Everyday legal topics",
+  "label": "Arbitration",
+  "what": "Settling a dispute outside court.",
+  "ben": [
+   "Often faster than a suit"
+  ],
+  "law": [
+   "Arbitration and Conciliation Act, 1996"
+  ],
+  "post": "arbitration-basics",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Other topics",
+  "grp": "Everyday legal topics",
+  "label": "Consumer protection",
+  "what": "Rights of consumers.",
+  "ben": [
+   "A low-cost forum for complaints"
+  ],
+  "law": [
+   "Consumer Protection Act, 2019"
+  ],
+  "post": "consumer-protection-basics",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Other topics",
+  "grp": "Everyday legal topics",
+  "label": "Limitation periods",
+  "what": "How long you have to go to court.",
+  "ben": [
+   "Avoids losing a right by delay"
+  ],
+  "law": [
+   "Limitation Act, 1963"
+  ],
+  "post": "limitation-periods-overview",
+  "hh": "Why it matters"
+ },
+ {
+  "cat": "Other schemes",
+  "grp": "Registrations and incentives",
+  "label": "Udyam (MSME) registration",
+  "what": "Free online registration for micro, small and medium enterprises, giving access to MSME benefits.",
+  "ben": [
+   "Priority-sector loan access",
+   "Preference in government tenders",
+   "Eligibility for MSME subsidies and schemes"
+  ],
+  "law": [
+   "MSMED Act, 2006",
+   "Notification on Udyam registration"
+  ],
+  "post": null,
+  "hh": null
+ },
+ {
+  "cat": "Other schemes",
+  "grp": "Registrations and incentives",
+  "label": "Startup India (DPIIT recognition)",
+  "what": "Official recognition of an innovative new business by DPIIT, which opens access to startup benefits.",
+  "ben": [
+   "Eligibility for tax exemption for eligible startups (separate approval)",
+   "Easier compliance and self-certification",
+   "Access to startup funding schemes"
+  ],
+  "law": [
+   "DPIIT notification on startup recognition",
+   "Income-tax Act: section 80-IAC (for approved startups)"
+  ],
+  "post": null,
+  "hh": null
+ },
+ {
+  "cat": "Other schemes",
+  "grp": "Registrations and incentives",
+  "label": "GST on exports (LUT / refund)",
+  "what": "Exports are zero-rated under GST: export without paying tax under a Letter of Undertaking, or pay IGST and claim a refund.",
+  "ben": [
+   "No IGST cash locked in exports (under LUT)",
+   "Refund of unutilised input tax credit",
+   "Clear zero-rating of exports"
+  ],
+  "law": [
+   "IGST Act, 2017: section 16 (zero-rated supply)",
+   "CGST Rules, 2017: rules 89 and 96A"
+  ],
+  "post": null,
+  "hh": null
+ }
+]
