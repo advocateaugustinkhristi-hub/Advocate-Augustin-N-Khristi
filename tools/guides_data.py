@@ -167,3 +167,11 @@ G += [
   ("What happens if the conditions are broken?","p",["Customs can demand duty with interest and penalty, and can suspend or cancel the licence. Prompt and correct records are the best protection."]),
   REL(L_SIMPLE,L_SCH,L_CMP)]),
 ]
+
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+for _m, _v in (("guides_customs", "G_CUSTOMS"), ("guides_company", "G_COMPANY"), ("guides_ip_labour", "G_IPL")):
+    try:
+        G += getattr(__import__(_m), _v)
+    except Exception as _e:
+        print("skipped", _m, _e)
