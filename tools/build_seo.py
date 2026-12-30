@@ -113,6 +113,9 @@ for sl, ttl, it in spages:
     url = "%s/schemes/%s.html" % (SITE, sl)
     desc = re.sub(r"\s+", " ", it["what"])[:155]
     rel = "".join('<li><a href="%s.html">%s</a></li>' % (s2, E(t2)) for s2, t2, i2 in spages if i2["cat"] == it["cat"] and s2 != sl)
+    if it["label"] == "MOOWR":
+        import sys; sys.path.insert(0, os.path.join(ROOT, "tools")); from guides_data import G
+        rel = "".join('<li><a href="../guides/%s.html">%s</a></li>' % (g_[0], E(g_[1])) for g_ in G if g_[2] == "MOOWR scheme") + rel
     postlink = ('<p><a href="../blog/%s.html">Read the full note on this topic</a></p>' % it["post"]) if it.get("post") in live_ids else ""
     inner = ('%s<p class="meta">%s</p><h1>%s</h1><h2>What is it?</h2><p>%s</p><h2>%s</h2><ul>%s</ul><h2>Legal basis</h2><ul>%s</ul>%s'
              '<h2>Related topics</h2><ul class="more">%s</ul><p><a href="./">All schemes and topics</a> | <a href="../blog/">All notes</a> | <a href="%s/">Open the full website</a></p>%s') % (
@@ -137,6 +140,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from guides_data import G
 os.makedirs(os.path.join(ROOT, "guides"), exist_ok=True)
 def sec(h, k, items):
+    if k == "l": return "<h2>%s</h2><ul>%s</ul>" % (E(h), "".join('<li><a href="%s">%s</a></li>' % (E(u), E(t)) for t, u in items))
     if k == "p": return "<h2>%s</h2>%s" % (E(h), "".join("<p>%s</p>" % E(x) for x in items))
     tag = "ul" if k == "ul" else "ol"
     return "<h2>%s</h2><%s>%s</%s>" % (E(h), tag, "".join("<li>%s</li>" % E(x) for x in items), tag)
