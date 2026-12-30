@@ -1725,6 +1725,5 @@ var saved="en";try{saved=localStorage.getItem("ak-lang")||"en"}catch(e){}
 if(saved==="hi")setLang("hi");
 })();
 </script>
-<script src="assistant-guide.js?v=10" defer></script>
-<script src="assistant.js?v=14" defer></script>
+<script>/* chat assistant loads after the page is ready, so it never delays the first view */(function(){function L(){var a=document.createElement("script");a.src="assistant-guide.js?v=10";a.onload=function(){var b=document.createElement("script");b.src="assistant.js?v=14";document.body.appendChild(b)};document.body.appendChild(a)}function W(){(window.requestIdleCallback||function(f){setTimeout(f,1200)})(L,{timeout:2500})}if(document.readyState==="complete")W();else addEventListener("load",W)})();</script>
 </body></html>
